@@ -307,7 +307,7 @@ def main() -> None:
 
     kpis = [
         (f"{heat_pct}% / {rain_pct}%", "단일 관측소 사각지대", f"종로 ASOS(108) 기준 운영 시\n폭염 {heat_pct}%·호우 {rain_pct}% 미지급", C_RED, C_RED_BG),
-        (f"-{mp_red}%", "번들 TVaR99 감소", f"음의 상관 경향(r={corr_r}, {corr_n}년)\n번들 시 연 {mp_save:.1f}억 절감", C_TEAL, C_TEAL_BG),
+        (f"-{mp_red}%", "번들 TVaR99 감소", f"음의 상관 경향(r={corr_r}, {corr_n}년)\n번들 시 연 {mp_save:.1f}억 감소", C_TEAL, C_TEAL_BG),
         (f"{prem_all:.0f}억 / {prem_pilot:.0f}억", "서울시 B2G 예산안", f"25개 구 전면 {prem_all:.0f}억(예산 {budget_pct:.2f}%)\n복합고위험 {n_pilot}구 시범 {prem_pilot:.0f}억", C_BLUE, C_BLUE_BG),
         (f"AUC {auc_grp}", f"{n_dong}개 행정동 AI 예측", f"구 단위 공간 교차검증 기준\n잠재 침수 사각지대 {n_blind}개 동 탐지", C_AMBER, C_LIGHT),
     ]
@@ -607,7 +607,7 @@ def main() -> None:
     s11 = new_slide(prs)
     add_header(
         s11,
-        f"Financial Engineering: 폭염·침수 번들로 위험자본 {mp_red:.1f}% 절감",
+        f"Financial Engineering: 폭염·침수 번들로 위험자본 {mp_red:.1f}% 감소",
         f"폭염(마른장마)과 침수(물폭탄)의 최악 연도가 엇갈림(2018 폭염·2022 침수) — 음의 상관 경향 r={corr_r} ({corr_n}년, p={corr_p}, 유의성 제한)",
         11,
     )
@@ -705,7 +705,7 @@ def main() -> None:
         ["단계", "기간", "도입 범위", "연간 예산(추정)", "핵심 목표"],
         [
             ["Phase 1 (시범)", "2027년", f"복합 고위험 {len(hi)}개 구\n(" + "·".join(short(g) for g in hi["gu_name"]) + ")", f"연 {prem_pilot:.1f}억 원", f"단일관측소 미지급의 {pilot_cover}% 커버 · 자동지급 검증"],
-            ["Phase 2 (확산)", "2028년", "서울시 25개 구 전면 통합 Risk Pool\n+ S-DoT 행정동 트리거 고도화", f"연 {prem_all:.1f}억 원\n(시 예산 {budget_pct:.2f}%)", f"25개 구 전역 초국지 트리거 · 폭염·침수 번들 연 {mp_save:.0f}억 절감"],
+            ["Phase 2 (확산)", "2028년", "서울시 25개 구 전면 통합 Risk Pool\n+ S-DoT 행정동 트리거 고도화", f"연 {prem_all:.1f}억 원\n(시 예산 {budget_pct:.2f}%)", f"25개 구 전역 초국지 트리거 · 폭염·침수 번들 연 {mp_save:.0f}억 감소"],
             ["Phase 3 (고도화)", "2029년~", "글로벌 재보험 · 서울형 Cat Bond 발행\n+ 소상공인 자부담 매칭 특약 연동", "민간·글로벌 자본\n리스크 분산", f"기후악화(+{stress_pct}% 상승) 대응 재정 지속가능성 확보"],
         ],
         font_size=11.0,
@@ -722,7 +722,7 @@ def main() -> None:
         s15, 0.7, 1.85, 8.6, 4.6,
         [
             (f"1. 초국지 데이터로 사각지대 {heat_pct}% 축소.", f"종로 단일 기준은 폭염 {heat_pct}%·호우 {rain_pct}% 누락. 실제 피해 백테스트에서 구별 AWS가 침수 피해 구-연 포착을 {lfc['asos100']['loss_coverage']*100:.0f}%→{lfc['aws100']['loss_coverage']*100:.0f}%로 높이면서 정밀도도 유지.", C_RED),
-            (f"2. 폭염·침수 번들로 위험자본 {mp_red:.1f}% 절감.", f"최악 연도가 엇갈리는 폭염·침수(r={corr_r}, {corr_n}년)를 Multi-Peril로 묶고 KOFR(3.111%) 기반 상향식 설계로 연 {mp_save:.1f}억 원 절감 및 예산안({prem_pilot:.0f}~{prem_all:.0f}억) 도출.", C_TEAL),
+            (f"2. 폭염·침수 번들로 위험자본 {mp_red:.1f}% 감소.", f"최악 연도가 엇갈리는 폭염·침수(r={corr_r}, {corr_n}년)를 Multi-Peril로 묶고 KOFR(3.111%) 기반 상향식 설계로 연 {mp_save:.1f}억 원 감소 및 예산안({prem_pilot:.0f}~{prem_all:.0f}억) 도출.", C_TEAL),
             ("3. AI City 선제 방재 + 라이브 시뮬레이터 구현.", f"{n_dong}개 행정동 AI 침수예측(구 단위 공간 CV AUC {auc_grp})으로 잠재 사각지대 {n_blind}개 동을 사전 탐지하고, 정책결정자가 직접 파라미터를 조정하는 웹 시뮬레이터까지 완성.", C_BLUE),
         ],
         font_size=14,
