@@ -66,17 +66,17 @@ export default function SimulatorPanel({ data }: SimulatorPanelProps) {
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* 좌측 컨트롤 패널 */}
-        <div className="lg:col-span-5 rounded-2xl bg-slate-900/90 border border-slate-800 p-6 space-y-5">
+        <div className="lg:col-span-5 rounded-2xl bg-white border border-slate-200 p-6 space-y-5">
           <div>
-            <h3 className="text-lg font-bold text-white">B2G 서울시 기후보험 파라미터 설정</h3>
-            <p className="text-xs text-slate-400 mt-1">
+            <h3 className="text-lg font-bold text-slate-900">B2G 서울시 기후보험 파라미터 설정</h3>
+            <p className="text-xs text-slate-600 mt-1">
               공식 단가(냉방비 41만 가구·법정 침수지원금 350/300만 원) & KOFR 기반 실시간 재계산
             </p>
           </div>
 
           {/* 도입 범위 */}
           <div>
-            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wide">1. 도입 범위 (자치구 풀)</label>
+            <label className="text-xs font-semibold text-slate-700 uppercase tracking-wide">1. 도입 범위 (자치구 풀)</label>
             <div className="grid grid-cols-3 gap-2 mt-2">
               {[
                 { id: "full25", label: "25개 구 전면", sub: "Risk Pool" },
@@ -88,12 +88,12 @@ export default function SimulatorPanel({ data }: SimulatorPanelProps) {
                   onClick={() => setScope(opt.id as "full25" | "top10" | "compound8")}
                   className={`rounded-xl p-2.5 text-left border transition ${
                     scope === opt.id
-                      ? "bg-sky-500/20 border-sky-400 text-white"
-                      : "bg-slate-950/60 border-slate-800 text-slate-400 hover:border-slate-700"
+                      ? "bg-sky-50 border-sky-400 text-slate-900"
+                      : "bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300"
                   }`}
                 >
                   <div className="text-xs font-bold">{opt.label}</div>
-                  <div className="text-[11px] opacity-75">{opt.sub}</div>
+                  <div className="text-xs opacity-75">{opt.sub}</div>
                 </button>
               ))}
             </div>
@@ -102,8 +102,8 @@ export default function SimulatorPanel({ data }: SimulatorPanelProps) {
           {/* 지급 한도 배수 */}
           <div>
             <div className="flex justify-between text-xs mb-1.5">
-              <span className="font-semibold text-slate-300">2. 지급 한도 배수 (공식 단가 기준 = 1.0x)</span>
-              <span className="font-mono font-bold text-amber-300">{payoutScale.toFixed(2)}x</span>
+              <span className="font-semibold text-slate-700">2. 지급 한도 배수 (공식 단가 기준 = 1.0x)</span>
+              <span className="font-mono font-bold text-amber-700">{payoutScale.toFixed(2)}x</span>
             </div>
             <input
               type="range"
@@ -114,7 +114,7 @@ export default function SimulatorPanel({ data }: SimulatorPanelProps) {
               onChange={(e) => setPayoutScale(parseFloat(e.target.value))}
               className="w-full accent-amber-400"
             />
-            <div className="flex justify-between text-[11px] text-slate-500 mt-0.5">
+            <div className="flex justify-between text-xs text-slate-500 mt-0.5">
               <span>0.5x (최소 유동성)</span>
               <span>1.0x (공식 단가)</span>
               <span>2.0x (확대 보장)</span>
@@ -124,8 +124,8 @@ export default function SimulatorPanel({ data }: SimulatorPanelProps) {
           {/* 기후변화 스트레스 */}
           <div>
             <div className="flex justify-between text-xs mb-1.5">
-              <span className="font-semibold text-slate-300">3. 미래 기후악화 스트레스</span>
-              <span className="font-mono font-bold text-rose-400">
+              <span className="font-semibold text-slate-700">3. 미래 기후악화 스트레스</span>
+              <span className="font-mono font-bold text-rose-700">
                 {climateStress === 0 ? "현재 기준(2016~25)" : climateStress === 0.5 ? "+0.5℃ / 강수 +7.5%" : "+1.0℃ / 강수 +15%"}
               </span>
             </div>
@@ -143,8 +143,8 @@ export default function SimulatorPanel({ data }: SimulatorPanelProps) {
           {/* KOFR 할인율 */}
           <div>
             <div className="flex justify-between text-xs mb-1.5">
-              <span className="font-semibold text-slate-300">4. 무위험할인율 (KOFR, 최신 3.111%)</span>
-              <span className="font-mono font-bold text-emerald-400">{kofrRate.toFixed(3)}%</span>
+              <span className="font-semibold text-slate-700">4. 무위험할인율 (KOFR, 최신 3.111%)</span>
+              <span className="font-mono font-bold text-emerald-700">{kofrRate.toFixed(3)}%</span>
             </div>
             <input
               type="range"
@@ -158,18 +158,18 @@ export default function SimulatorPanel({ data }: SimulatorPanelProps) {
           </div>
 
           {/* Multi-peril 번들링 토글 */}
-          <div className="flex items-center justify-between rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+          <div className="flex items-center justify-between rounded-xl bg-slate-50 border border-slate-200 p-3.5">
             <div>
-              <div className="text-xs font-bold text-white">폭염+침수 복합(Multi-Peril) 번들링</div>
-              <div className="text-[11px] text-slate-400">음(-)의 상관(r = {data.actuarial.heat_vs_rain_annual_corr}) 활용 TVaR 99% -34.8% 절감</div>
+              <div className="text-xs font-bold text-slate-900">폭염+침수 복합(Multi-Peril) 번들링</div>
+              <div className="text-xs text-slate-600">음(-)의 상관(r = {data.actuarial.heat_vs_rain_annual_corr}) 경향 활용 TVaR 99% 34.8% 감소(10년 실측)</div>
             </div>
             <button
               onClick={() => setMultiPerilBundle(!multiPerilBundle)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-                multiPerilBundle ? "bg-emerald-500 text-slate-950" : "bg-slate-800 text-slate-400"
+              className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                multiPerilBundle ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-600"
               }`}
             >
-              {multiPerilBundle ? "ON (절감 적용)" : "OFF (개별 가입)"}
+              {multiPerilBundle ? "ON (번들 적용)" : "OFF (개별 가입)"}
             </button>
           </div>
         </div>
@@ -177,54 +177,54 @@ export default function SimulatorPanel({ data }: SimulatorPanelProps) {
         {/* 우측 실시간 산출 결과 + 자연 헤지 차트 */}
         <div className="lg:col-span-7 space-y-5">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4">
-              <div className="text-xs text-slate-400">서울시 연간 영업보험료</div>
-              <div className="text-2xl font-extrabold text-amber-300 mt-1">{sim.annualPrem.toFixed(1)}억</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">시 예산(45조)의 {sim.seoulBudgetRatio.toFixed(3)}%</div>
+            <div className="rounded-2xl bg-white border border-slate-200 p-4">
+              <div className="text-xs text-slate-600">서울시 연간 영업보험료</div>
+              <div className="text-2xl font-extrabold text-amber-700 mt-1">{sim.annualPrem.toFixed(1)}억</div>
+              <div className="text-xs text-slate-500 mt-0.5">시 예산(45조)의 {sim.seoulBudgetRatio.toFixed(3)}%</div>
             </div>
-            <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4">
-              <div className="text-xs text-slate-400">연간 기대지급액 (EAL)</div>
-              <div className="text-2xl font-extrabold text-sky-400 mt-1">{sim.expectedPayout.toFixed(1)}억</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">대상 {sim.targetGu}개 자치구</div>
+            <div className="rounded-2xl bg-white border border-slate-200 p-4">
+              <div className="text-xs text-slate-600">연간 기대지급액 (EAL)</div>
+              <div className="text-2xl font-extrabold text-sky-700 mt-1">{sim.expectedPayout.toFixed(1)}억</div>
+              <div className="text-xs text-slate-500 mt-0.5">대상 {sim.targetGu}개 자치구</div>
             </div>
-            <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4">
-              <div className="text-xs text-slate-400">극단재난 방어 (TVaR 99%)</div>
-              <div className="text-2xl font-extrabold text-emerald-400 mt-1">{sim.tvar99.toFixed(0)}억</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">
+            <div className="rounded-2xl bg-white border border-slate-200 p-4">
+              <div className="text-xs text-slate-600">극단재난 방어 (TVaR 99%)</div>
+              <div className="text-2xl font-extrabold text-emerald-700 mt-1">{sim.tvar99.toFixed(0)}억</div>
+              <div className="text-xs text-slate-500 mt-0.5">
                 {multiPerilBundle ? `번들 절감 연 ${sim.savingVsUnbundled.toFixed(1)}억` : "번들 미적용"}
               </div>
             </div>
-            <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4">
-              <div className="text-xs text-slate-400">단일관측소 미지급 커버율</div>
-              <div className="text-2xl font-extrabold text-rose-400 mt-1">{sim.basisResolved.toFixed(1)}%</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">종로 단일 기준 대비</div>
+            <div className="rounded-2xl bg-white border border-slate-200 p-4">
+              <div className="text-xs text-slate-600">단일관측소 미지급 커버율</div>
+              <div className="text-2xl font-extrabold text-rose-700 mt-1">{sim.basisResolved.toFixed(1)}%</div>
+              <div className="text-xs text-slate-500 mt-0.5">종로 단일 기준 대비</div>
             </div>
           </div>
 
           {/* 자연 헤지 10년 시계열 차트 */}
-          <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5">
+          <div className="rounded-2xl bg-white border border-slate-200 p-5">
             <div className="flex items-center justify-between mb-3">
               <div>
-                <h4 className="text-sm font-bold text-white">
+                <h4 className="text-sm font-bold text-slate-900">
                   10년(2016~2025) 연도별 폭염 vs 침수 지급액 — 자연 헤지 실증 (r = {data.actuarial.heat_vs_rain_annual_corr})
                 </h4>
-                <p className="text-xs text-slate-400">
-                  마른장마(2018·2025 폭염 폭발)와 물폭탄(2022 침수 폭발)이 서로 상쇄되어 위험자본 TVaR 99%를 34.8% 절감
+                <p className="text-xs text-slate-600">
+                  마른장마(2018·2025 폭염 폭발)와 물폭탄(2022 침수 폭발)의 최악 연도가 엇갈려 위험자본 TVaR 99%가 34.8% 감소(10년 실측, p=0.157로 유의성 제한)
                 </p>
               </div>
             </div>
             <div className="h-[265px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.actuarial.annual_payout_history_eok}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                  <XAxis dataKey="year" stroke="#94a3b8" fontSize={12} />
-                  <YAxis stroke="#94a3b8" fontSize={12} unit="억" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="year" stroke="#64748b" fontSize={12} />
+                  <YAxis stroke="#64748b" fontSize={12} unit="억" />
                   <Tooltip
-                    contentStyle={{ backgroundColor: "#0f172a", border: "1px solid #334155", borderRadius: 10, fontSize: 12 }}
+                    contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 10, fontSize: 12 }}
                   />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
                   <Bar dataKey="heat_eok" name="폭염 특약 지급액(억)" fill="#f59e0b" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="rain_eok" name="호우·침수 특약 지급액(억)" fill="#38bdf8" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="rain_eok" name="호우·침수 특약 지급액(억)" fill="#2563eb" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

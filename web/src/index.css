@@ -4,15 +4,30 @@
 @layer base {
   body {
     font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-feature-settings: "tnum" 1; /* 숫자 폭 고정: 슬라이더 조작 시 수치가 흔들리지 않게 */
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid #1e40af;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  .leaflet-overlay-pane svg path.seoul-poly {
+    transition: none !important;
   }
 }
 
 .leaflet-container {
-  background: radial-gradient(circle at 50% 45%, #0f1b33 0%, #070d1a 100%) !important;
+  background: #eef2f7 !important;
   font-family: inherit;
 }
 
-/* 클릭 시 브라우저 기본 사각형 포커스 박스 완전 제거 */
+/* 지도 폴리곤 클릭 시 브라우저 기본 사각형 포커스 박스 제거 (키보드 포커스는 버튼에서 처리) */
 .leaflet-interactive,
 .leaflet-interactive:focus,
 .leaflet-container path:focus,
@@ -20,7 +35,6 @@
   outline: none !important;
 }
 
-/* 누끼 폴리곤 호버 시 부드럽게 살짝 커지며 떠오르는 효과 */
 .leaflet-overlay-pane svg path.seoul-poly {
   transform-box: fill-box;
   transform-origin: center;
@@ -29,25 +43,29 @@
 }
 
 .leaflet-overlay-pane svg path.seoul-poly-hover {
-  transform: scale(1.07);
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 8px rgba(251, 191, 36, 0.45));
+  transform: scale(1.05);
+  filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.25));
 }
 
 .leaflet-overlay-pane svg path.seoul-poly-selected {
-  transform: scale(1.045);
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 10px rgba(251, 191, 36, 0.55));
+  transform: scale(1.035);
+  filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.3));
 }
 
 .leaflet-tooltip {
-  background-color: rgba(15, 23, 42, 0.96) !important;
-  border: 1px solid rgba(148, 163, 184, 0.35) !important;
-  color: #f8fafc !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
   border-radius: 10px !important;
-  padding: 7px 11px !important;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55) !important;
+  padding: 8px 12px !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12) !important;
   pointer-events: none !important;
 }
 
 .leaflet-tooltip::before {
   display: none !important;
+}
+
+.leaflet-bar a {
+  color: #0f172a !important;
 }

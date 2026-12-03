@@ -23,10 +23,10 @@ interface SeoulMapProps {
 function getColor(val: number, maxVal: number, palette: "heat" | "rain" | "purple" | "teal"): string {
   const ratio = Math.max(0, Math.min(1, maxVal > 0 ? val / maxVal : 0));
   const ramps = {
-    heat: ["#1e293b", "#7c2d12", "#c2410c", "#ea580c", "#ef4444", "#dc2626"],
-    rain: ["#1e293b", "#1e3a8a", "#1d4ed8", "#2563eb", "#0284c7", "#38bdf8"],
-    purple: ["#1e293b", "#312e81", "#4338ca", "#6366f1", "#8b5cf6", "#c084fc"],
-    teal: ["#1e293b", "#115e59", "#0f766e", "#0d9488", "#14b8a6", "#2dd4bf"],
+    heat: ["#fde7d6", "#fdba74", "#fb923c", "#ea580c", "#c2410c", "#9a3412"],
+    rain: ["#e0ecfb", "#bfdbfe", "#93c5fd", "#60a5fa", "#2563eb", "#1e40af"],
+    purple: ["#eef0fb", "#c7d2fe", "#a5b4fc", "#818cf8", "#4f46e5", "#3730a3"],
+    teal: ["#e3f4f1", "#99f6e4", "#5eead4", "#2dd4bf", "#0d9488", "#115e59"],
   };
   const ramp = ramps[palette];
   const idx = Math.min(ramp.length - 1, Math.floor(ratio * ramp.length));
@@ -95,7 +95,7 @@ export default function SeoulMap({
         pathLayer.bringToFront();
         pathLayer.setStyle({
           fillOpacity: 0.96,
-          color: "#fbbf24",
+          color: "#0f172a",
           weight: mode === "gu" ? 2.6 : 2.0,
         });
         const el = pathLayer.getElement();
@@ -128,7 +128,7 @@ export default function SeoulMap({
           return {
             fillColor: getColor(v, maxVal, palette),
             fillOpacity: isSelected ? 0.94 : 0.82,
-            color: isSelected ? "#fbbf24" : "#0f172a",
+            color: isSelected ? "#0f172a" : "#ffffff",
             weight: isSelected ? 2.6 : 1.4,
             className: isSelected ? "seoul-poly seoul-poly-selected" : "seoul-poly",
           };
@@ -141,7 +141,7 @@ export default function SeoulMap({
           const defaultStyle: L.PathOptions = {
             fillColor: getColor(v, maxVal, palette),
             fillOpacity: isSelected ? 0.94 : 0.82,
-            color: isSelected ? "#fbbf24" : "#0f172a",
+            color: isSelected ? "#0f172a" : "#ffffff",
             weight: isSelected ? 2.6 : 1.4,
           };
 
@@ -153,7 +153,7 @@ export default function SeoulMap({
               tech_prem_pooled_eok: `적정 연 보험료: <b>${rec.tech_prem_pooled_eok.toFixed(1)}억 원</b>`,
             };
             layer.bindTooltip(
-              `<div class="text-xs"><div class="font-bold text-amber-300 text-sm mb-0.5">${name}</div><div>${labelMap[guLayer]}</div></div>`,
+              `<div class="text-xs"><div class="font-bold text-amber-700 text-sm mb-0.5">${name}</div><div>${labelMap[guLayer]}</div></div>`,
               { sticky: true, offset: [12, 0] }
             );
           }
@@ -192,8 +192,8 @@ export default function SeoulMap({
           return {
             fillColor: getColor(v, layerMax, palette),
             fillOpacity: isSelected ? 0.96 : 0.84,
-            color: isSelected ? "#fbbf24" : isLatent ? "#38bdf8" : "#0b1120",
-            weight: isSelected ? 2.4 : isLatent ? 1.6 : 0.7,
+            color: isSelected ? "#0f172a" : isLatent ? "#0891b2" : "#ffffff",
+            weight: isSelected ? 2.4 : isLatent ? 2.2 : 0.7,
             className: isSelected ? "seoul-poly seoul-poly-selected" : "seoul-poly",
           };
         },
@@ -206,17 +206,17 @@ export default function SeoulMap({
           const defaultStyle: L.PathOptions = {
             fillColor: getColor(v, layerMax, palette),
             fillOpacity: isSelected ? 0.96 : 0.84,
-            color: isSelected ? "#fbbf24" : isLatent ? "#38bdf8" : "#0b1120",
-            weight: isSelected ? 2.4 : isLatent ? 1.6 : 0.7,
+            color: isSelected ? "#0f172a" : isLatent ? "#0891b2" : "#ffffff",
+            weight: isSelected ? 2.4 : isLatent ? 2.2 : 0.7,
           };
 
           if (rec) {
             layer.bindTooltip(
               `<div class="text-xs">
-                <div class="font-bold text-sky-300 text-sm">${rec.gu_name} ${rec.name}</div>
+                <div class="font-bold text-blue-800 text-sm">${rec.gu_name} ${rec.name}</div>
                 <div>취약점수: <b>${rec.dong_vuln_score}점</b> | AI 침수확률: <b>${rec.ai_flood_risk_prob_pct}%</b></div>
                 <div>위성 열섬: <b>${rec.lst_anomaly_c > 0 ? "+" : ""}${rec.lst_anomaly_c}℃</b> | 폭염 취약: <b>${rec.heat_vuln_score}점</b></div>
-                <div>과거 침수: ${rec.flood_count_all}건${rec.is_latent_flood_blindspot ? ' <span class="text-cyan-300 font-bold">(AI 잠재사각지대!)</span>' : ""}</div>
+                <div>과거 침수: ${rec.flood_count_all}건${rec.is_latent_flood_blindspot ? ' <span class="text-cyan-700 font-bold">(AI 잠재사각지대!)</span>' : ""}</div>
               </div>`,
               { sticky: true, offset: [12, 0] }
             );
@@ -246,8 +246,8 @@ export default function SeoulMap({
 
   return (
     <div className="relative">
-      <div ref={containerRef} className="h-[520px] w-full rounded-2xl border border-slate-800 overflow-hidden" />
-      <div className="pointer-events-none absolute bottom-3 left-3 z-[400] rounded-lg bg-slate-950/80 border border-slate-800 px-2.5 py-1 text-[11px] text-slate-400">
+      <div ref={containerRef} className="h-[520px] w-full rounded-2xl border border-slate-200 overflow-hidden" />
+      <div className="pointer-events-none absolute bottom-3 left-3 z-[400] rounded-lg bg-white/90 border border-slate-200 px-2.5 py-1 text-xs text-slate-600">
         마우스 호버: 확대 미리보기 · 클릭: 상세 진단 · 스크롤: 줌
       </div>
     </div>
