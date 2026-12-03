@@ -1,0 +1,443 @@
+{
+ "meta": {
+  "generated": "2026-11-29",
+  "flood_years": "2016-2024",
+  "heat_years": "2019-2025 (5~9월)",
+  "flood_unit": "구×연도 n=225",
+  "heat_unit": "구×일 n=26658",
+  "sources": [
+   "서울통계 DT_201004_O160036",
+   "질병관리청 온열질환 감시(15149889)",
+   "행안부 풍수해보험(15052707/15052708)",
+   "기상청 ASOS 108·서울 AWS"
+  ]
+ },
+ "flood_loss_gu_years": 65,
+ "flood_asos80_loss_coverage": 0.9538,
+ "flood_aws80_loss_coverage": 0.9846,
+ "flood_asos80_damage_weighted_coverage": 0.9991,
+ "flood_aws80_damage_weighted_coverage": 0.9997,
+ "flood_asos80_households_weighted_coverage": 0.9999,
+ "flood_aws80_households_weighted_coverage": 1.0,
+ "flood_asos80_precision": 0.3543,
+ "flood_aws80_precision": 0.3168,
+ "flood_asos100_loss_coverage": 0.6923,
+ "flood_aws100_loss_coverage": 0.8615,
+ "flood_asos100_damage_weighted_coverage": 0.948,
+ "flood_aws100_damage_weighted_coverage": 0.9951,
+ "flood_spearman_aws80days_vs_damage": 0.407,
+ "flood_spearman_aws80days_p": 0.0,
+ "flood_spearman_asos80days_vs_damage": 0.413,
+ "flood_spearman_asos80days_p": 0.0,
+ "flood_spearman_aws_rainmax_vs_damage": 0.433,
+ "flood_spearman_aws_rainmax_p": 0.0,
+ "flood_spearman_asos_rainmax_vs_damage": 0.309,
+ "flood_spearman_asos_rainmax_p": 0.0,
+ "flood_auc_rainmax_aws": 0.732,
+ "flood_auc_rainmax_asos": 0.685,
+ "flood_2022_loss_gu": 21,
+ "flood_2022_aws80_hit_gu": 21,
+ "flood_2022_asos80_hit_gu": 21,
+ "heat_event_gu_days": 970,
+ "heat_total_patients": 1186,
+ "heat_aws_consec2_rate_ratio": 9.91,
+ "heat_asos_consec2_rate_ratio": 10.68,
+ "heat_aws_consec2_patients_per_day": 0.347,
+ "heat_asos_consec2_patients_per_day": 0.395,
+ "heat_nontrigger_patients_per_day_aws": 0.035,
+ "heat_aws_consec2_patients_captured": 0.2454,
+ "heat_asos_consec2_patients_captured": 0.183,
+ "heat_aws35_binary_auc": 0.6545,
+ "heat_asos35_binary_auc": 0.624,
+ "heat_auc_continuous_aws": 0.86,
+ "heat_auc_continuous_asos": 0.867,
+ "gap_2022_claim_krw_thousand": 1059509.0,
+ "gap_2022_damage_krw_thousand": 69630498.0,
+ "gap_2022_claim_to_damage_ratio": 0.0152,
+ "gap_2022_claim_count": 164,
+ "gap_2022_flooded_households": 19705,
+ "gap_2022_policies": 66289,
+ "flood_confusion": {
+  "asos80": {
+   "tp": 62,
+   "fn": 3,
+   "fp": 113,
+   "tn": 47,
+   "loss_coverage": 0.9538,
+   "damage_weighted_coverage": 0.9991,
+   "precision": 0.3543,
+   "false_alarm_rate": 0.7063
+  },
+  "aws80": {
+   "tp": 64,
+   "fn": 1,
+   "fp": 138,
+   "tn": 22,
+   "loss_coverage": 0.9846,
+   "damage_weighted_coverage": 0.9997,
+   "precision": 0.3168,
+   "false_alarm_rate": 0.8625
+  },
+  "asos100": {
+   "tp": 45,
+   "fn": 20,
+   "fp": 80,
+   "tn": 80,
+   "loss_coverage": 0.6923,
+   "damage_weighted_coverage": 0.948,
+   "precision": 0.36,
+   "false_alarm_rate": 0.5
+  },
+  "aws100": {
+   "tp": 56,
+   "fn": 9,
+   "fp": 93,
+   "tn": 67,
+   "loss_coverage": 0.8615,
+   "damage_weighted_coverage": 0.9951,
+   "precision": 0.3758,
+   "false_alarm_rate": 0.5813
+  }
+ },
+ "heat_thresholds": [
+  {
+   "threshold_c": 33,
+   "source": "asos",
+   "trigger_days": 3172,
+   "sensitivity": 0.5969,
+   "specificity": 0.8991,
+   "binary_auc": 0.748,
+   "patients_captured_share": 0.6079,
+   "patients_per_trigger_day": 0.227
+  },
+  {
+   "threshold_c": 33,
+   "source": "aws",
+   "trigger_days": 4091,
+   "sensitivity": 0.6619,
+   "specificity": 0.8657,
+   "binary_auc": 0.7638,
+   "patients_captured_share": 0.661,
+   "patients_per_trigger_day": 0.192
+  },
+  {
+   "threshold_c": 34,
+   "source": "asos",
+   "trigger_days": 1922,
+   "sensitivity": 0.4402,
+   "specificity": 0.9418,
+   "binary_auc": 0.691,
+   "patients_captured_share": 0.4494,
+   "patients_per_trigger_day": 0.277
+  },
+  {
+   "threshold_c": 34,
+   "source": "aws",
+   "trigger_days": 2531,
+   "sensitivity": 0.5124,
+   "specificity": 0.9208,
+   "binary_auc": 0.7166,
+   "patients_captured_share": 0.5253,
+   "patients_per_trigger_day": 0.246
+  },
+  {
+   "threshold_c": 35,
+   "source": "asos",
+   "trigger_days": 1048,
+   "sensitivity": 0.2784,
+   "specificity": 0.9697,
+   "binary_auc": 0.624,
+   "patients_captured_share": 0.2985,
+   "patients_per_trigger_day": 0.338
+  },
+  {
+   "threshold_c": 35,
+   "source": "aws",
+   "trigger_days": 1460,
+   "sensitivity": 0.3526,
+   "specificity": 0.9565,
+   "binary_auc": 0.6545,
+   "patients_captured_share": 0.3617,
+   "patients_per_trigger_day": 0.294
+  }
+ ],
+ "heat_consec2": {
+  "asos": {
+   "trigger_gu_days": 549,
+   "patients_per_gu_day_trigger": 0.395,
+   "patients_per_gu_day_nontrigger": 0.037,
+   "patients_captured_share": 0.183,
+   "sensitivity": 0.166,
+   "rate_ratio": 10.68
+  },
+  "aws": {
+   "trigger_gu_days": 839,
+   "patients_per_gu_day_trigger": 0.347,
+   "patients_per_gu_day_nontrigger": 0.035,
+   "patients_captured_share": 0.2454,
+   "sensitivity": 0.2381,
+   "rate_ratio": 9.91
+  }
+ },
+ "protection_gap_by_year": {
+  "2021": {
+   "claim_krw_thousand": 30675.0,
+   "damage_krw_thousand": 0.0,
+   "flooded_households": 0,
+   "claim_count": 22,
+   "policies": 15216,
+   "claim_to_damage_ratio": null
+  },
+  "2022": {
+   "claim_krw_thousand": 1059509.0,
+   "damage_krw_thousand": 69630498.0,
+   "flooded_households": 19705,
+   "claim_count": 164,
+   "policies": 66289,
+   "claim_to_damage_ratio": 0.0152
+  },
+  "2023": {
+   "claim_krw_thousand": 731041.0,
+   "damage_krw_thousand": 1167718.0,
+   "flooded_households": 65,
+   "claim_count": 143,
+   "policies": 78454,
+   "claim_to_damage_ratio": 0.626
+  },
+  "2024": {
+   "claim_krw_thousand": 561702.0,
+   "damage_krw_thousand": 414010.0,
+   "flooded_households": 54,
+   "claim_count": 105,
+   "policies": 44275,
+   "claim_to_damage_ratio": 1.3567
+  }
+ },
+ "flood_2022_by_gu": [
+  {
+   "gu_name": "서초구",
+   "aws_rn_day_max": 354.5,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 6,
+   "asos_trig80_days": 6,
+   "flooded_households": 1113.0,
+   "damage_krw_thousand": 17714898.0
+  },
+  {
+   "gu_name": "동작구",
+   "aws_rn_day_max": 345.0,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 5,
+   "asos_trig80_days": 6,
+   "flooded_households": 3939.0,
+   "damage_krw_thousand": 12297075.0
+  },
+  {
+   "gu_name": "관악구",
+   "aws_rn_day_max": 219.75,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 6,
+   "asos_trig80_days": 6,
+   "flooded_households": 4813.0,
+   "damage_krw_thousand": 11902639.0
+  },
+  {
+   "gu_name": "영등포구",
+   "aws_rn_day_max": 235.25,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 6,
+   "asos_trig80_days": 6,
+   "flooded_households": 4145.0,
+   "damage_krw_thousand": 11137351.0
+  },
+  {
+   "gu_name": "강남구",
+   "aws_rn_day_max": 326.5,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 4,
+   "asos_trig80_days": 6,
+   "flooded_households": 1133.0,
+   "damage_krw_thousand": 5704006.0
+  },
+  {
+   "gu_name": "구로구",
+   "aws_rn_day_max": 289.0,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 7,
+   "asos_trig80_days": 6,
+   "flooded_households": 2007.0,
+   "damage_krw_thousand": 5463774.0
+  },
+  {
+   "gu_name": "금천구",
+   "aws_rn_day_max": 342.5,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 5,
+   "asos_trig80_days": 6,
+   "flooded_households": 1187.0,
+   "damage_krw_thousand": 2413744.0
+  },
+  {
+   "gu_name": "송파구",
+   "aws_rn_day_max": 307.5,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 6,
+   "asos_trig80_days": 6,
+   "flooded_households": 708.0,
+   "damage_krw_thousand": 1416000.0
+  },
+  {
+   "gu_name": "강북구",
+   "aws_rn_day_max": 206.0,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 7,
+   "asos_trig80_days": 6,
+   "flooded_households": 191.0,
+   "damage_krw_thousand": 434000.0
+  },
+  {
+   "gu_name": "도봉구",
+   "aws_rn_day_max": 238.0,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 8,
+   "asos_trig80_days": 6,
+   "flooded_households": 120.0,
+   "damage_krw_thousand": 240000.0
+  },
+  {
+   "gu_name": "강동구",
+   "aws_rn_day_max": 224.5,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 6,
+   "asos_trig80_days": 6,
+   "flooded_households": 115.0,
+   "damage_krw_thousand": 230000.0
+  },
+  {
+   "gu_name": "노원구",
+   "aws_rn_day_max": 136.5,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 6,
+   "asos_trig80_days": 6,
+   "flooded_households": 79.0,
+   "damage_krw_thousand": 158000.0
+  },
+  {
+   "gu_name": "은평구",
+   "aws_rn_day_max": 198.0,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 8,
+   "asos_trig80_days": 6,
+   "flooded_households": 75.0,
+   "damage_krw_thousand": 150000.0
+  },
+  {
+   "gu_name": "용산구",
+   "aws_rn_day_max": 251.0,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 5,
+   "asos_trig80_days": 6,
+   "flooded_households": 11.0,
+   "damage_krw_thousand": 126125.0
+  },
+  {
+   "gu_name": "성북구",
+   "aws_rn_day_max": 197.5,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 7,
+   "asos_trig80_days": 6,
+   "flooded_households": 31.0,
+   "damage_krw_thousand": 114000.0
+  },
+  {
+   "gu_name": "종로구",
+   "aws_rn_day_max": 176.2,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 6,
+   "asos_trig80_days": 6,
+   "flooded_households": 3.0,
+   "damage_krw_thousand": 58000.0
+  },
+  {
+   "gu_name": "서대문구",
+   "aws_rn_day_max": 169.0,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 6,
+   "asos_trig80_days": 6,
+   "flooded_households": 17.0,
+   "damage_krw_thousand": 34000.0
+  },
+  {
+   "gu_name": "마포구",
+   "aws_rn_day_max": 160.0,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 6,
+   "asos_trig80_days": 6,
+   "flooded_households": 6.0,
+   "damage_krw_thousand": 12000.0
+  },
+  {
+   "gu_name": "중랑구",
+   "aws_rn_day_max": 181.0,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 7,
+   "asos_trig80_days": 6,
+   "flooded_households": 6.0,
+   "damage_krw_thousand": 12000.0
+  },
+  {
+   "gu_name": "동대문구",
+   "aws_rn_day_max": 184.0,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 7,
+   "asos_trig80_days": 6,
+   "flooded_households": 4.0,
+   "damage_krw_thousand": 8000.0
+  },
+  {
+   "gu_name": "양천구",
+   "aws_rn_day_max": 185.5,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 6,
+   "asos_trig80_days": 6,
+   "flooded_households": 2.0,
+   "damage_krw_thousand": 4000.0
+  },
+  {
+   "gu_name": "중구",
+   "aws_rn_day_max": 142.0,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 5,
+   "asos_trig80_days": 6,
+   "flooded_households": 0.0,
+   "damage_krw_thousand": 886.0
+  },
+  {
+   "gu_name": "성동구",
+   "aws_rn_day_max": 177.5,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 6,
+   "asos_trig80_days": 6,
+   "flooded_households": 0.0,
+   "damage_krw_thousand": 0.0
+  },
+  {
+   "gu_name": "광진구",
+   "aws_rn_day_max": 208.5,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 6,
+   "asos_trig80_days": 6,
+   "flooded_households": 0.0,
+   "damage_krw_thousand": 0.0
+  },
+  {
+   "gu_name": "강서구",
+   "aws_rn_day_max": 173.5,
+   "asos_rn_day_max": 176.2,
+   "aws_trig80_days": 7,
+   "asos_trig80_days": 6,
+   "flooded_households": 0.0,
+   "damage_krw_thousand": 0.0
+  }
+ ]
+}

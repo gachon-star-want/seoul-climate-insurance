@@ -1,0 +1,20 @@
+# 비밀·로컬 환경
+.env
+.env.*
+.venv/
+.DS_Store
+.claude/settings.local.json
+
+# 빌드 산출물
+web/node_modules/
+web/dist/
+web/.wrangler/
+
+# 원본 데이터(용량 225MB, 출처·수집 방법은 data/README.md 참고)
+data/raw/
+
+# 개인정보·대화기록·제3자 자료
+memory/
+slides/submission_*.md
+slides/ref/
+slides/~$*

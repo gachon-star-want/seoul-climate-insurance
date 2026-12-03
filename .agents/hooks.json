@@ -1,0 +1,7 @@
+{
+  "memory-log": {
+    "Stop": [
+      { "type": "command", "command": "python3 ../.claude/hooks/memory_log.py agy", "timeout": 10 }
+    ]
+  }
+}
