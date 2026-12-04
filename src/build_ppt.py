@@ -233,6 +233,7 @@ def main() -> None:
     hi_txt = "·".join(f"{short(r.gu_name)}({r.composite_risk_score:.1f})" for r in hi.itertuples())
     max_heat_gu = gu_master.sort_values("heat_limit_eok", ascending=False).iloc[0]
     max_rain_gu = gu_master.sort_values("rain_tier2_limit_eok", ascending=False).iloc[0]
+    dist = pd.DataFrame(data_gu["districts"])
     LB = json.loads((WEB_DATA / "loss_backtest.json").read_text(encoding="utf-8"))
     lfc, lhc = LB["flood_confusion"], LB["heat_consec2"]
     gap_dmg, gap_clm = LB["gap_2022_damage_krw_thousand"] / 1e5, LB["gap_2022_claim_krw_thousand"] / 1e5
@@ -303,13 +304,13 @@ def main() -> None:
     # SLIDE 2: Executive Summary (전체 결론 1장 압축)
     # =========================================================================
     s2 = new_slide(prs)
-    add_header(s2, "Executive Summary", f"종로 단일 관측소 사각지대({heat_pct}%)를 구별 AWS 초국지 트리거로 축소하고, 폭염·침수 번들로 위험자본 {mp_red:.1f}% 감소(10년 실측)", 2)
+    add_header(s2, "Executive Summary", f"종로 단일 관측소는 구별 폭염일(구-일)의 {heat_pct}%를 놓침 → 구별 AWS 트리거로 축소, 폭염·침수 번들로 위험자본 {mp_red:.1f}% 감소(10년 자료)", 2)
 
     kpis = [
         (f"{heat_pct}% / {rain_pct}%", "단일 관측소 사각지대", f"종로 ASOS(108) 기준 운영 시\n폭염 {heat_pct}%·호우 {rain_pct}% 미지급", C_RED, C_RED_BG),
         (f"-{mp_red}%", "번들 TVaR99 감소", f"음의 상관 경향(r={corr_r}, {corr_n}년)\n번들 시 연 {mp_save:.1f}억 감소", C_TEAL, C_TEAL_BG),
         (f"{prem_all:.0f}억 / {prem_pilot:.0f}억", "서울시 B2G 예산안", f"25개 구 전면 {prem_all:.0f}억(예산 {budget_pct:.2f}%)\n복합고위험 {n_pilot}구 시범 {prem_pilot:.0f}억", C_BLUE, C_BLUE_BG),
-        (f"AUC {auc_grp}", f"{n_dong}개 행정동 AI 예측", f"구 단위 공간 교차검증 기준\n잠재 침수 사각지대 {n_blind}개 동 탐지", C_AMBER, C_LIGHT),
+        (f"AUC {auc_grp}", f"{n_dong}개 행정동 AI 예측", f"구 단위 공간 교차검증 기준\n현장 확인 후보 {n_blind}개 동 선별", C_AMBER, C_LIGHT),
     ]
     for i, (big, label, desc, col, bg) in enumerate(kpis):
         x = 0.65 + i * 3.06
@@ -388,7 +389,7 @@ def main() -> None:
     # SLIDE 4: Introduction — 지수형 보험의 함정: 베이시스 리스크
     # =========================================================================
     s4 = new_slide(prs)
-    add_header(s4, "Introduction: 지수형 보험의 함정 — 베이시스 리스크", "기존 표준(서울 대표 관측소 종로 1곳)을 그대로 도입하면 도시 열섬·국지성 호우로 인해 대규모 미지급 사각지대 발생", 4)
+    add_header(s4, "Introduction: 지수형 보험의 함정 — 베이시스 리스크", "기존 표준(서울 대표 관측소 종로 1곳)을 그대로 도입하면 도시 열섬·국지성 호우로 인해 미지급 사각지대 발생", 4)
 
     # 좌측: Before (종로 단일 기준)
     add_card(s4, 0.65, 1.85, 5.65, 4.75, bg=C_RED_BG, border=C_RED)
@@ -406,7 +407,7 @@ def main() -> None:
         "• 서울 대표 관측소 종로(ASOS 108) 1곳 수치로 전역 판정",
         "• (예시) 열섬권(서초·강남·송파) 36℃, 종로 34℃ → 미지급",
         "• (예시) 국지성 호우(서초·도봉·관악) 90mm, 종로 65mm → 미지급",
-        f"• 실측 결과: 폭염일 {heat_pct}%, 극한호우일 {rain_pct}% 미지급",
+        f"• 실측 결과: 구별 폭염일 {heat_pct}%, 극한호우일 {rain_pct}% 미지급(구-일 기준)",
         "• 제주 지수형 폭염보험 초기 실효성 논란과 같은 유형의 위험",
     ]:
         pp = tf_l.add_paragraph()
@@ -456,7 +457,7 @@ def main() -> None:
     # SLIDE 5: Data & Methods — 100% 공공·금융 전수 데이터 파이프라인
     # =========================================================================
     s5 = new_slide(prs)
-    add_header(s5, "Data & Methods: 100% 공공·금융 실데이터 통합 파이프라인", f"원천 데이터 100% 실측(일부 단가·가중치는 가정) — 기상·공간·인구전수·금융지표 6대 원천 데이터를 25개 구 및 {n_dong}개 행정동으로 결합", 5)
+    add_header(s5, "Data & Methods: 공공·금융 데이터 통합 파이프라인", f"원천은 공개 공공·금융 데이터(일부 단가·가중치는 정책 가정) — 기상·공간·인구전수·금융지표 6대 원천 데이터를 25개 구 및 {n_dong}개 행정동으로 결합", 5)
 
     add_table(
         s5, 0.65, 1.72, 12.03, 3.25,
@@ -465,7 +466,7 @@ def main() -> None:
             ["기준 기상", "종관기상관측(ASOS) 서울 108", "기상청 data.go.kr", "3,653일 (2016~2025)", "종로 단일 기준(Baseline) 발동 산출"],
             ["초국지 기상", "방재기상관측(AWS) 서울 27개 지점", "기상청 API 허브", "98,451행 + 1시간 강수", "25개 구 베이시스 리스크·보험료 산출"],
             ["동 실측 레이어", "Landsat 지표면온도·DEM·침수예상도·토지피복", "USGS·Copernicus·ESA·서울시", f"{n_dong}개 동 × 위성 6장면", "동별 열섬·저지대·침수예상 피처"],
-            ["실제 피해", "침수흔적도 · 자연재해 피해 · 온열질환 · 풍수해보험", "공공데이터포털 · 서울통계 · 질병청 · 행안부", "43,112폴리곤 · 구×연 · 1,190명", "트리거 백테스트 · AI 침수모델 타겟"],
+            ["실제 피해", "침수흔적도 · 자연재해 피해 · 온열질환 · 풍수해보험", "공공데이터포털 · 서울통계 · 질병청 · 행안부", f"43,112폴리곤 · 구×연 · {LB['heat_total_patients']:,}명", "트리거 백테스트 · AI 침수모델 타겟"],
             ["도시 전수", "인구·점포·쉼터·아파트 단지·생활인구·독거노인", "서울 열린데이터광장·서울통계", f"936만명·{non_apt_man:.0f}만 비아파트·57만점포", f"구별 지급한도·{n_dong}개 동 AI 피처"],
             ["금융 벤치마크", "KOFR(무위험지표금리) · 국고채10Y · CPI", "한국예탁결제원 · FRED", "1,225영업일 (최신 3.111%)", "순보험료 현가할인·금리 민감도 분석"],
         ],
@@ -499,14 +500,14 @@ def main() -> None:
         r1.font.size = Pt(11)
         r1.font.color.rgb = C_INK
 
-    add_footer(s5, "데이터 출처 [1]–[11] | 모든 수집·전처리·모델링 파이프라인은 Python으로 100% 재현 가능하게 자동화 구축")
+    add_footer(s5, "데이터 출처 [1]–[11] | 수집·전처리·모델링 코드 공개(원본 데이터는 출처에서 재수집, GitHub data/README.md)")
 
 
     # =========================================================================
     # SLIDE 6: Results — 폭염 & 호우 베이시스 리스크 지도 (fig01)
     # =========================================================================
     s6 = new_slide(prs)
-    add_header(s6, f"Results: 단일 관측소 기준 폭염 {heat_pct}% · 호우 {rain_pct}% 누락", "종로(ASOS 108) 기준만 쓰면 한강 이남 열섬권(폭염)과 외곽 산지·저지대(호우)가 대규모 보험 사각지대 발생", 6)
+    add_header(s6, f"Results: 단일 관측소 기준 폭염 {heat_pct}% · 호우 {rain_pct}% 누락", "종로(ASOS 108) 기준만 쓰면 한강 이남 열섬권(폭염)과 외곽 산지·저지대(호우)에 보험 사각지대 발생", 6)
     s6.shapes.add_picture(str(FIG_DIR / "fig01_basis_risk_maps.png"), Inches(0.55), Inches(1.58), width=Inches(12.2))
     add_footer(s6, "2016~2025년 25개 자치구 일별 기상 패널(91,325 구-일) 기준 | 폭염 ≥35℃ · 호우 ≥80mm [1][2]")
 
@@ -544,8 +545,8 @@ def main() -> None:
     p = tb.text_frame.paragraphs[0]
     r = p.add_run()
     r.text = (
-        f"침수(≥100mm): 피해 구-연 포착 {lfc['asos100']['loss_coverage']*100:.1f}% → {lfc['aws100']['loss_coverage']*100:.1f}%, 정밀도 {lfc['asos100']['precision']*100:.0f}% → {lfc['aws100']['precision']*100:.0f}%\n"
-        f"폭염: 트리거 발동일 온열질환 {lhc['aws']['rate_ratio']:.0f}배 · 환자 포착 {lhc['asos']['patients_captured_share']*100:.1f}% → {lhc['aws']['patients_captured_share']*100:.1f}% · "
+        f"침수(≥100mm): 피해 구-연 {lfc['aws100']['tp'] + lfc['aws100']['fn']}건 중 포착 {lfc['asos100']['tp']}→{lfc['aws100']['tp']}건({lfc['asos100']['loss_coverage']*100:.1f}% → {lfc['aws100']['loss_coverage']*100:.1f}%) · 피해 없는 발동 {lfc['asos100']['fp']}→{lfc['aws100']['fp']}건 · 정밀도 {lfc['asos100']['precision']*100:.0f}% → {lfc['aws100']['precision']*100:.0f}%\n"
+        f"폭염: 트리거 발동일 온열질환 약 {lhc['aws']['rate_ratio']:.0f}배(종로 {lhc['asos']['rate_ratio']:.1f}·구별 {lhc['aws']['rate_ratio']:.1f}배) · 환자 포착 {lhc['asos']['patients_captured_share']*100:.1f}% → {lhc['aws']['patients_captured_share']*100:.1f}% · "
         f"일자 교차검증 침수일 적중 {FV['xval_asos_hit_rate_gu_day_pct']}% → {FV['xval_aws_hit_rate_gu_day_pct']}%"
     )
     r.font.name = FONT
@@ -596,7 +597,7 @@ def main() -> None:
         s10, 0.7, 4.55, 11.9, 2.35,
         [
             ("왜 B2G 지자체형인가?", "단순 현금복지 살포가 아니라, 서울시가 민간·재보험사에 초대형 재난(Tail Risk)을 전가하여 시 재정 변동성을 평탄화하고 48시간 내 긴급 유동성을 확보하는 구조.", C_BLUE),
-            ("왜 '연속 2일 ≥35℃'·'≥80mm'인가?", "빈발하는 일상 기상(33℃ 등)은 보험료 폭등으로 사업성 불가. 연 1~5회 수준의 극단 이벤트만 트리거로 분리해야 합리적 보험료 성립.", C_RED),
+            ("왜 '연속 2일 ≥35℃'·'≥80mm'인가?", f"빈발하는 일상 기상(33℃ 등)은 보험료 폭등으로 사업성 불가. 10년 실측 기준 구당 연평균 폭염 발동 약 {dist['heat35_consec2_days'].mean()/10:.1f}일, 80mm 호우 {dist['rain80_days'].min()/10:.1f}~{dist['rain80_days'].max()/10:.1f}회 수준의 극단 이벤트만 트리거로 분리해 보험료를 억제.", C_RED),
             ("25개 구 차등 노출 반영.", f"{max_heat_gu.gu_name}는 폭염 한도, {max_rain_gu.gu_name}는 호우 Tier2 한도 최고. 구 한도는 같은 산식으로 {n_dong}개 동에 다시 배분(폭염=독거노인·쉼터 비중, 호우=비아파트·점포·침수흔적 비중)해 48시간 집행 우선순위로 사용.", C_TEAL),
         ],
         font_size=12.8,
@@ -622,7 +623,7 @@ def main() -> None:
     s12 = new_slide(prs)
     add_header(s12, "Budget Simulation: 서울시 B2G 단계별 예산 시나리오", f"전면 도입 시 연 {prem_all:.0f}억(서울시 예산 45조의 {budget_pct:.2f}%), {n_pilot}개 복합고위험구 시범 시 연 {prem_pilot:.0f}억으로 단일관측소 미지급의 {pilot_cover:.0f}% 커버", 12)
     s12.shapes.add_picture(str(FIG_DIR / "fig06_premium_map_and_scenarios.png"), Inches(0.55), Inches(1.58), width=Inches(12.2))
-    add_footer(s12, f"서울시 통합 Risk Pool 배분 기준 | 극단재난 TVaR 99% {tvar_all:,.1f}억 원 규모를 민간 재보험 시장으로 위험 전가 [15][19]")
+    add_footer(s12, f"서울시 통합 Risk Pool 배분 기준 | TVaR 99% {tvar_all:,.0f}억 원 = 모의실험 최악 1% 해의 평균 지급액(재보험 전가 대상 규모) [15][19]")
 
     # =========================================================================
     # SLIDE 13: AI City — 423개 행정동 AI 침수예측 & 라이브 웹 시뮬레이터 (fig07 + QR)
@@ -631,7 +632,7 @@ def main() -> None:
     add_header(
         s13,
         f"From Smart City to AI City: {n_dong}개 행정동 AI 예측 & 웹 시뮬레이터",
-        f"지형·침수예상도·토지피복·주거 피처(위경도 제외) — 구 단위 공간 CV AUC {auc_grp} · 잠재 사각지대 후보 {n_blind}개 동 {'전부' if blind_gu.iloc[0] == n_blind else '대부분'} {blind_gu.index[0]}(기록 공백, A1)",
+        f"동별 지형·침수예상도·주거 피처로 침수 예측(구 단위 CV AUC {auc_grp}) · 현장 확인 후보 {n_blind}개 동 {'전부' if blind_gu.iloc[0] == n_blind else '대부분'} {blind_gu.index[0]}",
         13,
     )
     s13.shapes.add_picture(str(FIG_DIR / "fig07_dong_ai_map_and_importance.png"), Inches(0.45), Inches(1.58), width=Inches(9.55))
@@ -654,7 +655,7 @@ def main() -> None:
     for txt in [
         f"• 25개 구 / {n_dong}개 동\n  인터랙티브 벡터 지도",
         "• KOFR·기후악화·번들링\n  실시간 예산 시뮬레이션",
-        f"• AI 잠재 사각지대 {n_blind}개 동\n  ({blind_names})",
+        f"• 현장 확인 후보 {n_blind}개 동\n  ({blind_names})",
         "• 동별 폭염·호우 한도 배분\n  · 위성 열섬 지도",
     ]:
         qp = qtf.add_paragraph()
@@ -718,14 +719,14 @@ def main() -> None:
     # SLIDE 15: Summary & Conclusion (본문 마지막 장)
     # =========================================================================
     s15 = new_slide(prs)
-    add_header(s15, "Summary & Conclusion", "데이터로 사각지대를 확인하고, 금융공학으로 비용을 줄이며, AI로 미래 위험을 선제 탐지하는 서울형 기후안전망", 15)
+    add_header(s15, "Summary & Conclusion", "데이터로 사각지대를 확인하고, 금융공학으로 비용을 줄이며, AI로 현장 확인이 먼저 필요한 동을 골라내는 서울형 기후안전망", 15)
 
     add_bullets(
         s15, 0.7, 1.85, 8.6, 4.6,
         [
-            (f"1. 초국지 데이터로 사각지대 {heat_pct}% 축소.", f"종로 단일 기준은 폭염 {heat_pct}%·호우 {rain_pct}% 누락. 실제 피해 백테스트에서 구별 AWS가 침수 피해 구-연 포착을 {lfc['asos100']['loss_coverage']*100:.0f}%→{lfc['aws100']['loss_coverage']*100:.0f}%로 높이면서 정밀도도 유지.", C_RED),
+            (f"1. 종로 단일 기준의 사각지대를 구별 관측으로 축소.", f"종로 단일 기준은 폭염 {heat_pct}%·호우 {rain_pct}% 누락. 실제 피해 백테스트(100mm)에서 구별 AWS가 침수 피해 구-연 포착을 {lfc['asos100']['loss_coverage']*100:.0f}%→{lfc['aws100']['loss_coverage']*100:.0f}%로 높였고, 피해 없는 발동도 함께 늘었지만 정밀도는 {lfc['asos100']['precision']*100:.0f}→{lfc['aws100']['precision']*100:.0f}%로 유지.", C_RED),
             (f"2. 폭염·침수 번들로 위험자본 {mp_red:.1f}% 감소.", f"최악 연도가 엇갈리는 폭염·침수(r={corr_r}, {corr_n}년)를 Multi-Peril로 묶고 KOFR(3.111%) 기반 상향식 설계로 연 {mp_save:.1f}억 원 감소 및 예산안({prem_pilot:.0f}~{prem_all:.0f}억) 도출.", C_TEAL),
-            ("3. AI City 선제 방재 + 라이브 시뮬레이터 구현.", f"{n_dong}개 행정동 AI 침수예측(구 단위 공간 CV AUC {auc_grp})으로 잠재 사각지대 {n_blind}개 동을 사전 탐지하고, 정책결정자가 직접 파라미터를 조정하는 웹 시뮬레이터까지 완성.", C_BLUE),
+            ("3. AI City 선제 방재 + 라이브 시뮬레이터 구현.", f"{n_dong}개 행정동 AI 침수예측(구 단위 공간 CV AUC {auc_grp})으로 현장 확인이 먼저 필요한 후보 {n_blind}개 동(위험 높고 기록 적음)을 골라내고, 정책결정자가 직접 파라미터를 조정하는 웹 시뮬레이터까지 완성.", C_BLUE),
         ],
         font_size=14,
     )
@@ -764,8 +765,8 @@ def main() -> None:
     sd = data_gu["sdot_validation"]
     add_header(
         s16,
-        "Appendix A1: 동 단위 실측 레이어 — 위성 열섬 & 침수기록 공백",
-        f"구 대표 관측값 1개로는 보이지 않는 동 내부 차이: 여름 지표면온도 동간 최대 {dong_m['lst_anomaly_c'].max() - dong_m['lst_anomaly_c'].min():.1f}℃ 차이, 중랑구 침수흔적은 공식 피해의 약 1/10만 기록",
+        "Appendix A1: 동 단위 실측 레이어 — 위성 열섬 & 침수기록 점검",
+        f"여름 지표면온도는 동끼리 최대 {dong_m['lst_anomaly_c'].max() - dong_m['lst_anomaly_c'].min():.1f}℃ 차이 · 중랑구는 피해 대비 침수흔적이 적어 현장 확인 필요",
         16,
         is_appendix=True,
     )
@@ -812,7 +813,7 @@ def main() -> None:
             ["시뮬레이션 기법", "10,000회 연도 단위 Bootstrap 리샘플링 + 로그정규 섭동(σ=0.15)", f"같은 연도의 25개 구 값을 함께 뽑아 공간 상관과 폭염-침수 동시성(r={corr_r})을 보존 (단, 10개 연도 표본 한계)"],
             ["무위험할인율 (r_rf)", "KOFR 3.111% (2021~2026 1,225영업일 정제)", "한국 금융시장 공식 무위험지표금리. 연초 수납·연중(0.5년) 평균 지급 가정 현가할인 적용"],
             ["극단위험자본 (TVaR 99%)", f"상위 1% 꼬리 손실 평균 (서울 통합 {tvar_all:,.1f}억)", "VaR보다 꼬리위험(2018년급 최악 연도)을 보수적으로 반영 (스위스 SST 방식; Solvency II·K-ICS는 VaR 99.5%)"],
-            ["운영비율 (Expense Load)", "10.0% (가정치)", "지수형 보험은 현장 손해사정·서류 심사 비용이 0에 가까워 사업비 대폭 절감 가능"],
+            ["운영비율 (Expense Load)", "10.0% (가정치)", "지수형 보험은 현장 손해사정·서류 심사 비용이 작아 사업비를 낮출 수 있음"],
         ],
         font_size=11.0,
     )

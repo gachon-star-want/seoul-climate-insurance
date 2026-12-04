@@ -203,7 +203,7 @@ def main() -> None:
     xs, ys = hh.reindex(gm.index), gm["flood_polygons_2010_2025"]
     axes[1].scatter(xs, ys, s=40, color=BLUE, alpha=0.8, zorder=3)
     lim = [10, max(xs.max(), ys.max()) * 1.5]
-    axes[1].plot(lim, lim, color="#94A3B8", linestyle="--", linewidth=1, label="흔적 1개 = 침수 1세대")
+    axes[1].plot(lim, lim, color="#94A3B8", linestyle="--", linewidth=1, label="참고선: 흔적 수 = 세대 수")
     for g in gm.index:
         if g in ("중랑구", "금천구", "관악구", "영등포구", "중구"):
             axes[1].annotate(short_gu(g), (xs[g], ys[g]), textcoords="offset points", xytext=(6, -10 if g == "중랑구" else 4),
@@ -213,11 +213,11 @@ def main() -> None:
     axes[1].set_xlabel("공식 주택침수 세대 합계 (서울통계, 2010~2024)", fontsize=9.5)
     axes[1].set_ylabel("침수흔적도 폴리곤 수 (2010~2025)", fontsize=9.5)
     jr = gm.loc["중랑구", "flood_polygons_2010_2025"] / hh["중랑구"]
-    axes[1].set_title(f"침수흔적도 기록 공백 점검: 중랑구는 피해 1세대당 흔적 {jr:.2f}개\n(AI 잠재 사각지대 동이 중랑구에 몰린 이유)", fontsize=10, fontweight="bold", color=NAVY)
+    axes[1].set_title(f"침수흔적도 기록 점검: 중랑구는 피해 1세대당 흔적 {jr:.2f}개로 다른 구보다 적음\n(세대·흔적은 단위가 달라 누락률이 아닌 현장 확인 우선순위로 해석)", fontsize=10, fontweight="bold", color=NAVY)
     axes[1].legend(frameon=False, fontsize=8.5, loc="upper left")
     axes[1].spines[["top", "right"]].set_visible(False)
 
-    fig.suptitle("동 단위 실측 레이어: 위성 열섬(폭염)과 침수 기록 공백(침수)", fontsize=13.2, fontweight="bold", color=NAVY, y=0.98)
+    fig.suptitle("동 단위 실측 레이어: 위성 열섬(폭염)과 침수 기록 점검(침수)", fontsize=13.2, fontweight="bold", color=NAVY, y=0.98)
     add_source(fig, "USGS Landsat Collection 2 L2(Microsoft Planetary Computer) · 행정동 경계 vuski/admdongkor(2026.10) · 서울통계 자연재해 피해현황 · 서울시 침수흔적도")
     plt.tight_layout(rect=[0, 0.03, 1, 0.92])
     fig.savefig(FIG_DIR / "fig09_dong_heat_island_and_record_gap.png", dpi=300)
@@ -309,7 +309,7 @@ def main() -> None:
     axes[0].set_xticklabels(hist["year"].astype(str), fontsize=9)
     axes[0].set_ylabel("연간 시뮬레이션 지급액 (억 원)", fontsize=10)
     axes[0].set_xlabel("연도 (2016~2025)", fontsize=10)
-    axes[0].set_title(f"연도별 폭염 vs 침수 손실 역상관 (자연 헤지, r = {data_gu['actuarial']['heat_vs_rain_annual_corr']})", fontsize=11.5, fontweight="bold", color=NAVY)
+    axes[0].set_title(f"연도별 폭염 vs 침수 손실: 음의 상관 경향 (r = {data_gu['actuarial']['heat_vs_rain_annual_corr']}, p = {data_gu['actuarial']['heat_vs_rain_annual_corr_pvalue']})", fontsize=11.5, fontweight="bold", color=NAVY)
     axes[0].legend(frameon=False, fontsize=9)
     axes[0].spines[["top", "right"]].set_visible(False)
 
@@ -322,7 +322,7 @@ def main() -> None:
     for b, v in zip(bars, tvar_vals):
         axes[1].text(b.get_x() + b.get_width() / 2, v + 35, f"{v:,.1f}억", ha="center", va="bottom", fontsize=10, fontweight="bold", color=NAVY)
     axes[1].annotate(
-        f"Multi-peril 분산효과\nTVaR 99% -{act['diversification_benefits']['multi_peril_tvar_reduction_pct']}%\n(연 {act['diversification_benefits']['multi_peril_prem_saving_eok']}억 절감)",
+        f"Multi-peril 분산효과\nTVaR 99% -{act['diversification_benefits']['multi_peril_tvar_reduction_pct']}%\n보험료는 연 {act['diversification_benefits']['multi_peril_prem_saving_eok']}억 감소",
         xy=(2, pooled_tvar + 130),
         xytext=(1.15, unbundled_tvar * 0.94),
         arrowprops=dict(arrowstyle="->", color=CORAL, lw=1.8),
@@ -332,11 +332,11 @@ def main() -> None:
         bbox=dict(boxstyle="round,pad=0.4", facecolor="#FEF2F2", edgecolor=CORAL),
     )
     axes[1].set_ylabel("극단위험자본 TVaR 99% (억 원)", fontsize=10)
-    axes[1].set_title("복합(Multi-peril) + 통합 Risk Pool 자본 절감 효과", fontsize=11.5, fontweight="bold", color=NAVY)
+    axes[1].set_title("복합(Multi-peril) + 통합 Risk Pool 위험자본 감소 효과", fontsize=11.5, fontweight="bold", color=NAVY)
     axes[1].set_ylim(0, unbundled_tvar * 1.18)
     axes[1].spines[["top", "right"]].set_visible(False)
 
-    fig.suptitle(f"금융공학 핵심 성과: 폭염·침수 번들로 위험자본 {act['diversification_benefits']['multi_peril_tvar_reduction_pct']:.1f}% 절감 (연간 지급 상관 r={act['heat_vs_rain_annual_corr']}, {act['heat_vs_rain_annual_corr_n_years']}년)", fontsize=13.5, fontweight="bold", color=NAVY, y=0.98)
+    fig.suptitle(f"금융공학 핵심 성과: 폭염·침수 번들로 위험자본 {act['diversification_benefits']['multi_peril_tvar_reduction_pct']:.1f}% 감소 (연간 지급 상관 r={act['heat_vs_rain_annual_corr']}, {act['heat_vs_rain_annual_corr_n_years']}년)", fontsize=13.5, fontweight="bold", color=NAVY, y=0.98)
     add_source(fig, "기상청 AWS 27개(2016~2025) · KOFR(3.111%) · 10,000회 몬테카를로 시뮬레이션 자체 산출")
     plt.tight_layout(rect=[0, 0.03, 1, 0.93])
     fig.savefig(FIG_DIR / "fig05_natural_hedge_diversification.png", dpi=300)
@@ -423,7 +423,7 @@ def main() -> None:
     axes[1].set_title(f"AI 침수고위험동 예측 모델 변수 중요도\n(ROC-AUC: 구 단위 GroupKFold {data_dong['model_metrics']['cv_roc_auc_ensemble_group_by_gu']} / 무작위 5-Fold {data_dong['model_metrics']['cv_roc_auc_ensemble']})", fontsize=11, fontweight="bold", color=NAVY)
     axes[1].spines[["top", "right"]].set_visible(False)
 
-    fig.suptitle(f"From Smart City to AI City: {len(dong_master)}개 행정동 AI 침수예측 & 잠재 침수 사각지대({data_dong['model_metrics']['latent_blindspot_count']}개 동) 탐지", fontsize=13.2, fontweight="bold", color=NAVY, y=0.98)
+    fig.suptitle(f"From Smart City to AI City: {len(dong_master)}개 행정동 AI 침수예측 & 현장 확인 후보 {data_dong['model_metrics']['latent_blindspot_count']}개 동", fontsize=13.2, fontweight="bold", color=NAVY, y=0.98)
     add_source(fig, "서울시 행정동 상주인구(2026 Q2) · 아파트 단지정보 · 침수흔적도(43,112폴리곤) · 기상청 AWS · RF+GB 앙상블")
     plt.tight_layout(rect=[0, 0.03, 1, 0.93])
     fig.savefig(FIG_DIR / "fig07_dong_ai_map_and_importance.png", dpi=300)
@@ -446,7 +446,7 @@ def main() -> None:
     axes[0].set_xticklabels(st_labels, fontsize=9.5)
     axes[0].set_ylabel("연간 금액 (억 원)", fontsize=10)
     axes[0].set_ylim(0, max(prem_v) * 1.2)
-    axes[0].set_title(f"기후악화 스트레스 테스트 (보험료 +{act['stress_test_climate_plus1c_rain15pct']['prem_increase_pct']}% 급등)", fontsize=11.5, fontweight="bold", color=NAVY)
+    axes[0].set_title(f"기후악화 스트레스 테스트 (보험료 +{act['stress_test_climate_plus1c_rain15pct']['prem_increase_pct']}% 상승)", fontsize=11.5, fontweight="bold", color=NAVY)
     axes[0].legend(frameon=False, fontsize=9)
     axes[0].spines[["top", "right"]].set_visible(False)
 
