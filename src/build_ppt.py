@@ -3,7 +3,7 @@
 디자인 스타일: 레퍼런스(POSTECH EffL 학회 발표 자료) 기반 초깔끔 화이트 캔버스,
 명확한 타이포 위계, 시맨틱 컬러 강조(Blue=해법/강점, Red=문제/핵심), 300 DPI 고해상도 그래프 + QR코드.
 
-구성: 본문 15장(9분) + Appendix 5장(16~20장, 서류심사 보강 및 Q&A 방어용) = 총 20장.
+구성: 본문 15장(9분) + Appendix 4장(16~19장, Q&A 방어용) + References(20장) = 총 20장.
 """
 
 from __future__ import annotations
@@ -747,7 +747,7 @@ def main() -> None:
     tp1.alignment = PP_ALIGN.CENTER
     tp1.space_before = Pt(8)
     tr1 = tp1.add_run()
-    tr1.text = "QR 스캔으로 시뮬레이터 체험\n(Appendix A1~A5 수록)"
+    tr1.text = "QR 스캔으로 시뮬레이터 체험\n(Appendix A1~A4 · References)"
     tr1.font.name = FONT
     tr1.font.size = Pt(10.5)
     tr1.font.color.rgb = C_SUB
@@ -824,48 +824,94 @@ def main() -> None:
     add_footer(s18, "기후 스트레스: 2016~2025 기온 +1.0℃ · 강수 +15% 시프트 후 10,000회 재시뮬레이션 | KOFR ±100bp 민감도")
 
     # =========================================================================
-    # APPENDIX A4 (Slide 19): 서울 25개 자치구 전체 수치 마스터 테이블
+    # APPENDIX A4 (Slide 19): 연구 한계 및 향후 과제
     # =========================================================================
     s19 = new_slide(prs)
-    add_header(s19, "Appendix A4: 25개 자치구 리스크·보험료 마스터 테이블", "복합 리스크 상위 13개 구(좌) 및 14~25위 구(우) — Q&A 시 특정 자치구 즉시 조회용", 19, is_appendix=True)
-
-    def make_rows(df_sub: pd.DataFrame) -> list[list[str]]:
-        out = []
-        for _, r in df_sub.iterrows():
-            out.append([
-                r["gu_name"],
-                r["risk_cluster"].replace("상대적 ", ""),
-                f"{r['composite_risk_score']:.1f}",
-                f"{r['heat35_basis_risk_pct']:.0f}%",
-                f"{r['rain80_basis_risk_pct']:.0f}%",
-                f"{int(r['flood_polygons_2010_2025']):,}",
-                f"{r['tech_prem_pooled_eok']:.1f}억",
-            ])
-        return out
-
-    hdrs = ["자치구", "군집", "점수", "폭염누락", "호우누락", "침수건수", "연보험료"]
-    add_table(s19, 0.55, 1.62, 6.02, 5.25, hdrs, make_rows(gu_master.iloc[:13]), font_size=9.2)
-    add_table(s19, 6.76, 1.62, 6.02, 4.90, hdrs, make_rows(gu_master.iloc[13:]), font_size=9.2)
-    add_footer(s19, "출처: data/processed/seoul_25gu_master.csv (25개 자치구 100% 전수 통합 산출)")
-
-    # =========================================================================
-    # APPENDIX A5 (Slide 20): 데이터 출처 명세 & 연구 한계·보완점
-    # =========================================================================
-    s20 = new_slide(prs)
-    add_header(s20, "Appendix A5: 데이터 출처 명세 및 연구 한계·보완 방향", "모든 분석 코드·데이터 출처 투명 공개 및 현업 적용 시 보완 과제", 20, is_appendix=True)
+    add_header(s19, "Appendix A4: 연구 한계 및 향후 과제", "결과 해석 시 유의할 점과 현업 적용 전 보완할 과제 (25개 구 전체 수치는 웹 시뮬레이터·GitHub CSV 공개)", 19, is_appendix=True)
 
     add_bullets(
-        s20, 0.7, 1.75, 11.9, 5.1,
+        s19, 0.7, 1.75, 11.9, 3.9,
         [
-            ("기상 데이터.", "기상청 공공데이터포털(ASOS 서울 108 일자료 2016~2025) · 기상청 API허브(서울 AWS 27개 지점 일자료 98,451행 및 여름철 1시간 최다강수량 월요약 1,079행).", C_INK),
-            ("공간·침수·도시 데이터.", "공공데이터포털 서울특별시 침수흔적도(2010~2025, 14개 연도 43,112폴리곤) · 서울 열린데이터광장(S-DoT 환경정보, 무더위쉼터 3,938개소, 노인복지시설 299개소, 2026 Q2 25개 구·427개 동 상주인구·점포 전수, 공동주택 아파트 단지정보 2,900곳으로 비아파트 가구 보정, 생활인구·관심집단·독거노인·기초수급) · 행정동 경계 vuski/admdongkor(2026.10) · Landsat C2·Copernicus GLO-30·ESA WorldCover · 서울통계 자연재해 피해 · 질병청 온열질환 · 행안부 풍수해보험.", C_INK),
-            ("금융·거시 데이터.", "한국예탁결제원 KOFR 일별 통계(2021.11~2026.11, 1,225영업일) · FRED 한국 국고채 10년물·단기금리·CPI.", C_INK),
-            ("한계점 1 (S-DoT 장기 시계열 부족).", "S-DoT는 2020년 이후 보급되어 10년 극치 요율 산정에 제약 → 1단계는 AWS 27개 기반 운영 후, S-DoT 5년 이상 축적 시 행정동 단위 트리거로 전환.", C_RED),
-            ("한계점 2 (표본·추정 한계).", f"폭염·침수 상관은 {corr_n}개 연도(p={corr_p})라 통계적 유의성이 제한적. 비아파트 = 총가구 − 의무관리 아파트 세대라 소규모 아파트가 빠진 상한 추정치. 실제 침수일 트리거 적중률은 {FV['xval_aws_hit_rate_gu_day_pct']}%로 80mm 미만 국지 침수는 미포착. 반지하 층수·하수관 용량은 미반영.", C_BLUE),
+            ("한계 1. 짧은 표본 기간.", f"10개 연도(2016~2025)라 폭염·침수 상관(r={corr_r}, p={corr_p})은 통계적으로 유의하지 않고, 번들 TVaR 감소({mp_red:.1f}%)도 2018 폭염·2022 침수 두 해의 영향이 크다.", C_RED),
+            ("한계 2. 베이시스 리스크 정의.", "'종로는 미발동, 구 AWS는 발동'인 미지급 방향만 집계했다. 과지급 방향은 별도 검토가 필요하고, 폭염은 발동일마다 반복 지급을 가정했다. 실제 피해 백테스트로 AWS 우위가 확인된 것은 100mm 트리거다.", C_RED),
+            ("한계 3. 추정·가정 값.", "비아파트 가구는 총가구 − 의무관리 아파트 세대라 상한 추정치다. 호우 Tier 2 배수(3배)·노출 가중치는 정책 가정이며, 보험료는 재보험사 이윤을 넣지 않은 기술적 보험료다.", C_BLUE),
+            ("한계 4. 동 단위 해상도.", f"S-DoT는 2020년 이후 보급이라 10년 요율 산정에 못 썼고(검토 자료는 11월 야간 스냅샷), 위성 LST는 기온이 아닌 지표면온도다. 반지하 층수·하수관 용량은 미반영이고, AI 라벨은 침수흔적 건수 기반이라 기록 공백의 영향을 받는다(침수일 적중률 {FV['xval_aws_hit_rate_gu_day_pct']}%).", C_BLUE),
         ],
-        font_size=12.5,
+        font_size=14,
     )
-    add_footer(s20, f"전체 소스코드 및 웹 시뮬레이터({LIVE_URL}) 재현 가능 | 2026 스마트시티 데이터분석 경진대회")
+
+    add_card(s19, 0.65, 5.75, 12.03, 1.2, bg=C_TEAL_BG, border=C_TEAL)
+    add_bullets(
+        s19, 0.85, 5.9, 11.65, 1.0,
+        [
+            ("향후 과제.", "① 30년 이상 관측·재분석 자료로 표본 확장 ② S-DoT 여름 이력(2020~)으로 동 단위 트리거 보정 ③ 건축물대장 지하층 주거·하수관 용량 결합 ④ 재보험사 견적으로 위험 로딩 검증.", C_TEAL),
+        ],
+        font_size=13,
+    )
+    add_footer(s19, "기술적 보험료 = 순보험료 현가 + 자본비용(CoC 6%) + 운영비(10%) — 상세 수식은 A2")
+
+    # =========================================================================
+    # Slide 20: References (논문식 번호 참고문헌)
+    # =========================================================================
+    s20 = new_slide(prs)
+    add_header(s20, "References", "")
+    refs_left = [
+        ("데이터", None),
+        ("[1]", "기상청, 종관기상관측(ASOS) 일자료 — 서울(108), 2016~2025. 공공데이터포털."),
+        ("[2]", "기상청 API허브, 방재기상관측(AWS) 서울 27개 지점 일자료·여름 1시간 최다강수량, 2016~2025."),
+        ("[3]", "서울특별시, 침수흔적도 2010~2025 (14개 연도, 43,112폴리곤). 공공데이터포털."),
+        ("[4]", "서울 열린데이터광장, 풍수해 침수예상도(OA-21172)·빗물펌프장(OA-21179)."),
+        ("[5]", "서울 열린데이터광장, S-DoT 환경정보(IotVdata017)·무더위쉼터·노인복지시설·공동주택 단지정보(OA-15818)."),
+        ("[6]", "서울 열린데이터광장, 상권분석 상주인구·점포·추정매출(2026 Q2)·행정동 생활인구(OA-14991)·관심집단(OA-22266)."),
+        ("[7]", "서울통계, 자연재해 피해현황(DT_201004_O160036)·독거노인·기초생활수급자 현황."),
+        ("[8]", "질병관리청, 온열질환 감시 신고자료 / 행정안전부, 풍수해보험 가입·지급 현황. 공공데이터포털."),
+        ("[9]", "USGS Landsat 8/9 Collection 2 Level-2 (Microsoft Planetary Computer); Copernicus GLO-30 DEM; ESA WorldCover 2021."),
+        ("[10]", "vuski/admdongkor 행정동 경계 ver20261001 (GitHub); OpenStreetMap contributors (ODbL)."),
+        ("[11]", "한국예탁결제원, KOFR 일별 통계 2021.11~2026.11; Federal Reserve Bank of St. Louis, FRED 한국 금리·CPI."),
+    ]
+    refs_right = [
+        ("정책·제도", None),
+        ("[12]", "서울특별시, 시민안전보험·2026 취약계층 냉방비 지원; 경기도 기후보험·제주도 지수형 폭염보험 보도자료(2025~2026)."),
+        ("[13]", "행정안전부, 자연재난 재난지원금 기준(주택 침수 350만 원·소상공인 300만 원); KB손해보험 날씨보험 배타적사용권 공시."),
+        ("[14]", "멕시코 FONDEN Cat Bond, 카리브해 CCRIF, 뉴욕시 지수형 홍수보험 — 해외 지수형 재해보험 사례."),
+        ("방법론", None),
+        ("[15]", "Artzner, P., Delbaen, F., Eber, J.-M., & Heath, D. (1999). Coherent measures of risk. Mathematical Finance, 9(3), 203–228."),
+        ("[16]", "Efron, B. (1979). Bootstrap methods: Another look at the jackknife. The Annals of Statistics, 7(1), 1–26."),
+        ("[17]", "Breiman, L. (2001). Random forests. Machine Learning, 45(1), 5–32."),
+        ("[18]", "Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. The Annals of Statistics, 29(5), 1189–1232."),
+        ("[19]", "Directive 2009/138/EC (Solvency II) 위험마진 자본비용 방식; FINMA, Swiss Solvency Test (Expected Shortfall)."),
+        ("코드·재현", None),
+        ("[20]", f"github.com/gachon-star-want/seoul-climate-insurance · 웹 시뮬레이터 {LIVE_URL.replace('https://', '')}"),
+    ]
+    for col_x, refs in ((0.65, refs_left), (6.85, refs_right)):
+        tb = s20.shapes.add_textbox(Inches(col_x), Inches(1.3), Inches(5.85), Inches(5.7))
+        tf = tb.text_frame
+        tf.word_wrap = True
+        tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+        for i, (tag, body) in enumerate(refs):
+            p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+            if body is None:  # 소제목
+                p.space_before = Pt(0 if i == 0 else 12)
+                r = p.add_run()
+                r.text = tag
+                r.font.name = FONT
+                r.font.size = Pt(12.5)
+                r.font.bold = True
+                r.font.color.rgb = C_BLUE
+                continue
+            p.space_before = Pt(5)
+            r1 = p.add_run()
+            r1.text = f"{tag} "
+            r1.font.name = FONT
+            r1.font.size = Pt(10.5)
+            r1.font.bold = True
+            r1.font.color.rgb = C_INK
+            r2 = p.add_run()
+            r2.text = body
+            r2.font.name = FONT
+            r2.font.size = Pt(10.5)
+            r2.font.color.rgb = C_SUB
+    add_footer(s20, "모든 데이터는 공개 출처에서 수집했으며, 수집일·파일 경로는 GitHub data/README.md에 기록")
 
     out_pptx = SLIDES_DIR / "seoul_climate_insurance_2026.pptx"
     # 한글(동아시아) 글꼴 지정: a:latin만 있으면 PowerPoint가 한글을 다른 글꼴로 대체한다
