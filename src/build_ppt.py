@@ -353,6 +353,7 @@ def main() -> None:
     )
     add_footer(s2, "서울시 하이퍼로컬 복합 지수형 기후보험 설계 | 2026 가천대 스마트시티 데이터분석 경진대회")
 
+
     # =========================================================================
     # SLIDE 3: Introduction — 정책 공백: 왜 지금 서울시 기후보험인가
     # =========================================================================
@@ -381,7 +382,7 @@ def main() -> None:
         ],
         font_size=13,
     )
-    add_footer(s3, "출처: 서울시 시민안전보험(2026), 경기도·제주도 보도자료(2025~2026), KB손보 배타적사용권 공시, 서울통계 자연재해 피해현황, 행안부 풍수해보험 지급현황")
+    add_footer(s3, "출처: 서울시 시민안전보험(2026), 경기도·제주도 보도자료(2025~2026), KB손보 배타적사용권 공시, 서울통계 자연재해 피해현황, 행안부 풍수해보험 지급현황 [7][8][12][13]")
 
     # =========================================================================
     # SLIDE 4: Introduction — 지수형 보험의 함정: 베이시스 리스크
@@ -449,7 +450,7 @@ def main() -> None:
         rr.font.size = Pt(13)
         rr.font.color.rgb = C_INK
 
-    add_footer(s4, "Baseline(종로 ASOS 108 단일 트리거) vs Proposed(서울 27개 AWS + S-DoT 초국지 트리거) 대조 설계")
+    add_footer(s4, "Baseline(종로 ASOS 108 단일 트리거) vs Proposed(서울 27개 AWS + S-DoT 초국지 트리거) 대조 설계 [1][2][5]")
 
     # =========================================================================
     # SLIDE 5: Data & Methods — 100% 공공·금융 전수 데이터 파이프라인
@@ -498,7 +499,8 @@ def main() -> None:
         r1.font.size = Pt(11)
         r1.font.color.rgb = C_INK
 
-    add_footer(s5, "모든 수집·전처리·모델링 파이프라인은 Python으로 100% 재현 가능하게 자동화 구축")
+    add_footer(s5, "데이터 출처 [1]–[11] | 모든 수집·전처리·모델링 파이프라인은 Python으로 100% 재현 가능하게 자동화 구축")
+
 
     # =========================================================================
     # SLIDE 6: Results — 폭염 & 호우 베이시스 리스크 지도 (fig01)
@@ -506,7 +508,7 @@ def main() -> None:
     s6 = new_slide(prs)
     add_header(s6, f"Results: 단일 관측소 기준 폭염 {heat_pct}% · 호우 {rain_pct}% 누락", "종로(ASOS 108) 기준만 쓰면 한강 이남 열섬권(폭염)과 외곽 산지·저지대(호우)가 대규모 보험 사각지대 발생", 6)
     s6.shapes.add_picture(str(FIG_DIR / "fig01_basis_risk_maps.png"), Inches(0.55), Inches(1.58), width=Inches(12.2))
-    add_footer(s6, "2016~2025년 25개 자치구 일별 기상 패널(91,325 구-일) 기준 | 폭염 ≥35℃ · 호우 ≥80mm")
+    add_footer(s6, "2016~2025년 25개 자치구 일별 기상 패널(91,325 구-일) 기준 | 폭염 ≥35℃ · 호우 ≥80mm [1][2]")
 
     # =========================================================================
     # SLIDE 7: Results — 사각지대 TOP 10 자치구 (fig02)
@@ -521,7 +523,7 @@ def main() -> None:
         7,
     )
     s7.shapes.add_picture(str(FIG_DIR / "fig02_basis_risk_top10.png"), Inches(0.65), Inches(1.62), width=Inches(12.0))
-    add_footer(s7, "기상청 ASOS 서울(108) vs 서울 27개 AWS 지점 일자료(2016~2025) 1:1 매칭 결과")
+    add_footer(s7, "기상청 ASOS 서울(108) vs 서울 27개 AWS 지점 일자료(2016~2025) 1:1 매칭 결과 [1][2]")
 
     # =========================================================================
     # SLIDE 8: Results — 실제 침수흔적 43,112건 교차 검증 (fig03)
@@ -550,7 +552,7 @@ def main() -> None:
     r.font.size = Pt(10.5)
     r.font.bold = True
     r.font.color.rgb = C_BLUE
-    add_footer(s8, "한계: 피해통계는 구×연 단위라 사건 단위 대조가 아님 · 온열질환은 2019년 이후만 구 정보 존재(2018 대폭염 제외) · 피해액은 복구비 지원 기준")
+    add_footer(s8, "한계: 피해통계는 구×연 단위라 사건 단위 대조가 아님 · 온열질환은 2019년 이후만 구 정보 존재(2018 대폭염 제외) · 피해액은 복구비 지원 기준 [3][7][8]")
 
     # =========================================================================
     # SLIDE 9: Results — 25개 자치구 복합 리스크 4분면 (fig04)
@@ -571,7 +573,7 @@ def main() -> None:
         ],
         font_size=11.5,
     )
-    add_footer(s9, "위험도(AWS 10년) x 노출·취약성(2026 Q2 60세+ 고령인구·비아파트·침수흔적 43,112건) 정규화 스코어")
+    add_footer(s9, "위험도(AWS 10년) x 노출·취약성(2026 Q2 60세+ 고령인구·비아파트·침수흔적 43,112건) 정규화 스코어 [2][3][6]")
 
     # =========================================================================
     # SLIDE 10: Product Design — B2G 서울시 초국지 복합 기후보험 상품 설계
@@ -599,7 +601,7 @@ def main() -> None:
         ],
         font_size=12.8,
     )
-    add_footer(s10, "근거: 서울시 2026 취약계층 냉방비(205억/41만 가구), 행안부 법정 자연재난지원금(주택 350만·소상공인 300만 원)")
+    add_footer(s10, "근거: 서울시 2026 취약계층 냉방비(205억/41만 가구), 행안부 법정 자연재난지원금(주택 350만·소상공인 300만 원) [12][13]")
 
     # =========================================================================
     # SLIDE 11: Financial Engineering — 자연 헤지 & 위험자본 34.8% 절감 (fig05)
@@ -612,7 +614,7 @@ def main() -> None:
         11,
     )
     s11.shapes.add_picture(str(FIG_DIR / "fig05_natural_hedge_diversification.png"), Inches(0.55), Inches(1.58), width=Inches(12.2))
-    add_footer(s11, "한국예탁결제원 KOFR(3.111%) 무위험할인율 · 자본비용(CoC) 6% · 지수형 운영비율 10% · 10,000회 연도 리샘플링 몬테카를로")
+    add_footer(s11, "한국예탁결제원 KOFR(3.111%) 무위험할인율 · 자본비용(CoC) 6% · 지수형 운영비율 10% · 10,000회 연도 리샘플링 몬테카를로 [11][15][16][19]")
 
     # =========================================================================
     # SLIDE 12: Budget Simulation — 서울시 B2G 도입 시나리오 3종 (fig06)
@@ -620,7 +622,7 @@ def main() -> None:
     s12 = new_slide(prs)
     add_header(s12, "Budget Simulation: 서울시 B2G 단계별 예산 시나리오", f"전면 도입 시 연 {prem_all:.0f}억(서울시 예산 45조의 {budget_pct:.2f}%), {n_pilot}개 복합고위험구 시범 시 연 {prem_pilot:.0f}억으로 단일관측소 미지급의 {pilot_cover:.0f}% 커버", 12)
     s12.shapes.add_picture(str(FIG_DIR / "fig06_premium_map_and_scenarios.png"), Inches(0.55), Inches(1.58), width=Inches(12.2))
-    add_footer(s12, f"서울시 통합 Risk Pool 배분 기준 | 극단재난 TVaR 99% {tvar_all:,.1f}억 원 규모를 민간 재보험 시장으로 위험 전가")
+    add_footer(s12, f"서울시 통합 Risk Pool 배분 기준 | 극단재난 TVaR 99% {tvar_all:,.1f}억 원 규모를 민간 재보험 시장으로 위험 전가 [15][19]")
 
     # =========================================================================
     # SLIDE 13: AI City — 423개 행정동 AI 침수예측 & 라이브 웹 시뮬레이터 (fig07 + QR)
@@ -663,7 +665,7 @@ def main() -> None:
         qrr.font.size = Pt(10)
         qrr.font.color.rgb = C_INK
 
-    add_footer(s13, f"Live URL: {LIVE_URL} | AI: RF+GB, 자치구 단위 GroupKFold 검증(각 동 확률은 자기 구를 학습에 쓰지 않은 모델 예측)")
+    add_footer(s13, f"Live URL: {LIVE_URL} | AI: RF+GB, 자치구 단위 GroupKFold 검증(각 동 확률은 자기 구를 학습에 쓰지 않은 모델 예측) [4][9][10][17][18]")
 
     # =========================================================================
     # SLIDE 14: Roadmap — 단계별 서울시 도입 로드맵 & 자동 지급 아키텍처
@@ -710,7 +712,7 @@ def main() -> None:
         ],
         font_size=11.0,
     )
-    add_footer(s14, "해외 벤치마크: 멕시코 FONDEN Cat Bond · 카리브해 CCRIF · 뉴욕시 지자체 지수형 홍수보험")
+    add_footer(s14, "해외 벤치마크: 멕시코 FONDEN Cat Bond · 카리브해 CCRIF · 뉴욕시 지자체 지수형 홍수보험 [14]")
 
     # =========================================================================
     # SLIDE 15: Summary & Conclusion (본문 마지막 장)
@@ -754,6 +756,7 @@ def main() -> None:
 
     add_footer(s15, "2026 가천대학교 스마트시티학과 데이터분석 경진대회 | 이원영 · 이재서")
 
+
     # =========================================================================
     # APPENDIX A1 (Slide 16): S-DoT 1,009개 초국지 센서 미시기후 편차 검증
     # =========================================================================
@@ -774,7 +777,7 @@ def main() -> None:
         ],
         font_size=10.5,
     )
-    add_footer(s16, "출처: USGS Landsat C2 L2(Planetary Computer) · vuski/admdongkor 2026.10 · 서울통계 자연재해 피해현황 · 서울시 침수흔적도 · S-DoT(IotVdata017)")
+    add_footer(s16, "출처: USGS Landsat C2 L2(Planetary Computer) · vuski/admdongkor 2026.10 · 서울통계 자연재해 피해현황 · 서울시 침수흔적도 · S-DoT(IotVdata017) [3][5][7][9][10]")
 
     # =========================================================================
     # APPENDIX A2 (Slide 17): 보험수리 수식 & 몬테카를로 방법론
@@ -813,7 +816,7 @@ def main() -> None:
         ],
         font_size=11.0,
     )
-    add_footer(s17, "출처: 한국예탁결제원 KOFR(2021.11~2026.11) · Solvency II 자본비용(CoC) 방식 참고")
+    add_footer(s17, "출처: 한국예탁결제원 KOFR(2021.11~2026.11) · Solvency II 자본비용(CoC) 방식 참고 [11][19]")
 
     # =========================================================================
     # APPENDIX A3 (Slide 18): 기후악화 & KOFR 금리 스트레스 테스트 (fig08)
@@ -821,7 +824,7 @@ def main() -> None:
     s18 = new_slide(prs)
     add_header(s18, "Appendix A3: 기후악화(+1℃/+15%) & KOFR 금리 스트레스 테스트", f"기후악화 가정 시 보험료 +{stress_pct}% 상승 — 선제적 Multi-peril Pool 및 방재 투자 필요", 18, is_appendix=True)
     s18.shapes.add_picture(str(FIG_DIR / "fig08_stress_test_and_sdot.png"), Inches(0.65), Inches(1.65), width=Inches(12.0))
-    add_footer(s18, "기후 스트레스: 2016~2025 기온 +1.0℃ · 강수 +15% 시프트 후 10,000회 재시뮬레이션 | KOFR ±100bp 민감도")
+    add_footer(s18, "기후 스트레스: 2016~2025 기온 +1.0℃ · 강수 +15% 시프트 후 10,000회 재시뮬레이션 | KOFR ±100bp 민감도 [1][2][11]")
 
     # =========================================================================
     # APPENDIX A4 (Slide 19): 연구 한계 및 향후 과제
@@ -849,6 +852,7 @@ def main() -> None:
         font_size=13,
     )
     add_footer(s19, "기술적 보험료 = 순보험료 현가 + 자본비용(CoC 6%) + 운영비(10%) — 상세 수식은 A2")
+
 
     # =========================================================================
     # Slide 20: References (논문식 번호 참고문헌)
@@ -912,6 +916,7 @@ def main() -> None:
             r2.font.size = Pt(10.5)
             r2.font.color.rgb = C_SUB
     add_footer(s20, "모든 데이터는 공개 출처에서 수집했으며, 수집일·파일 경로는 GitHub data/README.md에 기록")
+
 
     out_pptx = SLIDES_DIR / "seoul_climate_insurance_2026.pptx"
     # 한글(동아시아) 글꼴 지정: a:latin만 있으면 PowerPoint가 한글을 다른 글꼴로 대체한다
