@@ -124,7 +124,7 @@ export default function SimulatorPanel({ data }: SimulatorPanelProps) {
           {/* 기후변화 스트레스 */}
           <div>
             <div className="flex justify-between text-xs mb-1.5">
-              <span className="font-semibold text-slate-700">3. 미래 기후악화 스트레스</span>
+              <span className="font-semibold text-slate-700">3. 기후악화 가정 스트레스</span>
               <span className="font-mono font-bold text-rose-700">
                 {climateStress === 0 ? "현재 기준(2016~25)" : climateStress === 0.5 ? "+0.5℃ / 강수 +7.5%" : "+1.0℃ / 강수 +15%"}
               </span>
@@ -188,10 +188,10 @@ export default function SimulatorPanel({ data }: SimulatorPanelProps) {
               <div className="text-xs text-slate-500 mt-0.5">대상 {sim.targetGu}개 자치구</div>
             </div>
             <div className="rounded-2xl bg-white border border-slate-200 p-4">
-              <div className="text-xs text-slate-600">극단재난 방어 (TVaR 99%)</div>
+              <div className="text-xs text-slate-600">최악 1% 해 평균 지급 (TVaR 99%)</div>
               <div className="text-2xl font-extrabold text-emerald-700 mt-1">{sim.tvar99.toFixed(0)}억</div>
               <div className="text-xs text-slate-500 mt-0.5">
-                {multiPerilBundle ? `번들 절감 연 ${sim.savingVsUnbundled.toFixed(1)}억` : "번들 미적용"}
+                {multiPerilBundle ? `번들로 보험료 연 ${sim.savingVsUnbundled.toFixed(1)}억 감소` : "번들 미적용"}
               </div>
             </div>
             <div className="rounded-2xl bg-white border border-slate-200 p-4">
@@ -206,10 +206,10 @@ export default function SimulatorPanel({ data }: SimulatorPanelProps) {
             <div className="flex items-center justify-between mb-3">
               <div>
                 <h4 className="text-sm font-bold text-slate-900">
-                  10년(2016~2025) 연도별 폭염 vs 침수 지급액 — 자연 헤지 실증 (r = {data.actuarial.heat_vs_rain_annual_corr})
+                  10년(2016~2025) 연도별 폭염 vs 침수 지급액 — 음의 상관 경향 (r = {data.actuarial.heat_vs_rain_annual_corr}, p = {data.actuarial.heat_vs_rain_annual_corr_pvalue})
                 </h4>
                 <p className="text-xs text-slate-600">
-                  마른장마(2018·2025 폭염 폭발)와 물폭탄(2022 침수 폭발)의 최악 연도가 엇갈려 위험자본 TVaR 99%가 34.8% 감소(10년 실측, p=0.157로 유의성 제한)
+                  폭염 지급이 컸던 해(2018·2025)와 침수 지급이 컸던 해(2022)가 엇갈려 위험자본 TVaR 99%가 34.8% 감소(10년 실측, p=0.157로 유의성 제한)
                 </p>
               </div>
             </div>

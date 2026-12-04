@@ -70,7 +70,7 @@ export default function App() {
             {[
               { id: "map", label: "초국지 리스크 지도", icon: Layers },
               { id: "simulator", label: "B2G 보험료·예산 시뮬레이터", icon: Sliders },
-              { id: "ai", label: "AI 잠재사각지대 & 25구 표", icon: Cpu },
+              { id: "ai", label: "AI 현장 확인 후보 & 25구 표", icon: Cpu },
             ].map((t) => {
               const Icon = t.icon;
               return (
@@ -130,7 +130,7 @@ export default function App() {
               -{data.actuarial.diversification_benefits.multi_peril_tvar_reduction_pct}%
             </div>
             <div className="text-xs text-slate-600 mt-1">
-              폭염-침수 음의 상관 경향(r={data.actuarial.heat_vs_rain_annual_corr}) · 연 {data.actuarial.diversification_benefits.multi_peril_prem_saving_eok}억 절감
+              폭염-침수 음의 상관 경향(r={data.actuarial.heat_vs_rain_annual_corr}) · 보험료 연 {data.actuarial.diversification_benefits.multi_peril_prem_saving_eok}억 감소
             </div>
           </div>
 
@@ -143,7 +143,7 @@ export default function App() {
               AUC {dongAI.model_metrics.cv_roc_auc_ensemble_group_by_gu}
             </div>
             <div className="text-xs text-slate-600 mt-1">
-              잠재 침수 사각지대 {dongAI.model_metrics.latent_blindspot_count}개 동 사전 탐지
+              구 단위 교차검증 · 현장 확인 후보 {dongAI.model_metrics.latent_blindspot_count}개 동
             </div>
           </div>
         </section>
@@ -293,7 +293,7 @@ export default function App() {
                       <span className="text-xs font-bold text-indigo-700">{selectedDong.gu_name}</span>
                       {selectedDong.is_latent_flood_blindspot && (
                         <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-700 border border-cyan-200">
-                          AI 탐지 잠재 사각지대
+                          현장 확인 후보
                         </span>
                       )}
                     </div>
@@ -333,8 +333,8 @@ export default function App() {
                     </div>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    청록색 테두리로 표시된 행정동은 과거 침수흔적은 10건 미만이지만, 비아파트·지형·침수예상도 조건상 자기 구를 보지 않은
-                    AI 모델이 다음 극한호우 시 침수 위험이 높다고 경고한 <b>잠재 사각지대({dongAI.model_metrics.latent_blindspot_count}개 동)</b>입니다.
+                    청록색 테두리로 표시된 행정동은 자기 구를 보지 않은 AI 모델이 침수 위험 상위 25%로 봤지만, 과거 침수흔적은 10건 미만인
+                    <b>현장 확인 후보({dongAI.model_metrics.latent_blindspot_count}개 동)</b>입니다. 기록이 적은 것은 선정 조건이며, 실제 누락인지는 현장 확인이 필요합니다.
                   </p>
                 </>
               ) : null}
@@ -352,11 +352,11 @@ export default function App() {
               <div className="flex items-center gap-2 mb-3">
                 <AlertTriangle className="w-4 h-4 text-cyan-700" />
                 <h3 className="text-base font-bold text-slate-900">
-                  AI 모델(ROC-AUC {dongAI.model_metrics.cv_roc_auc_ensemble_group_by_gu}) 탐지 '잠재 침수 사각지대' {dongAI.model_metrics.latent_blindspot_count}개 행정동
+                  AI 모델(구 단위 CV AUC {dongAI.model_metrics.cv_roc_auc_ensemble_group_by_gu})이 고른 현장 확인 후보 {dongAI.model_metrics.latent_blindspot_count}개 행정동
                 </h3>
               </div>
               <p className="text-xs text-slate-600 mb-4">
-                과거 침수흔적은 10건 미만이지만 비아파트·지형·침수예상도 조건이 침수다발동과 일치하는 행정동(AI 확률 상위 25%). 중랑구 쏠림은 침수흔적도 기록 공백(공식 주택침수 338세대 vs 흔적 36건) 때문으로 보이며, 현장 확인 대상입니다.
+                AI 침수 확률 상위 25%이면서 과거 침수흔적이 10건 미만인 행정동. 중랑구에 몰린 것은 피해 대비 침수흔적 기록이 적기 때문으로 보이지만(공식 주택침수 338세대 vs 흔적 36건, 세대와 흔적은 단위가 다름), 실제 기록 누락인지는 현장 확인이 필요합니다.
               </p>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">

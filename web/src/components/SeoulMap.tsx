@@ -216,7 +216,7 @@ export default function SeoulMap({
                 <div class="font-bold text-blue-800 text-sm">${rec.gu_name} ${rec.name}</div>
                 <div>취약점수: <b>${rec.dong_vuln_score}점</b> | AI 침수확률: <b>${rec.ai_flood_risk_prob_pct}%</b></div>
                 <div>위성 열섬: <b>${rec.lst_anomaly_c > 0 ? "+" : ""}${rec.lst_anomaly_c}℃</b> | 폭염 취약: <b>${rec.heat_vuln_score}점</b></div>
-                <div>과거 침수: ${rec.flood_count_all}건${rec.is_latent_flood_blindspot ? ' <span class="text-cyan-700 font-bold">(AI 잠재사각지대!)</span>' : ""}</div>
+                <div>과거 침수: ${rec.flood_count_all}건${rec.is_latent_flood_blindspot ? ' <span class="text-cyan-700 font-bold">(현장 확인 후보)</span>' : ""}</div>
               </div>`,
               { sticky: true, offset: [12, 0] }
             );

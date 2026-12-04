@@ -101,6 +101,7 @@ export interface SeoulInsuranceData {
       avg_rain_tier2_eok: number;
     };
     heat_vs_rain_annual_corr: number;
+    heat_vs_rain_annual_corr_pvalue: number;
     standalone_25gu_sum: { eal_eok: number; tvar99_eok: number; tech_prem_eok: number };
     seoul_risk_pool_heat_only: { eal: number; tvar99: number; tech_prem: number };
     seoul_risk_pool_rain_only: { eal: number; tvar99: number; tech_prem: number };
